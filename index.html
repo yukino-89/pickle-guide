@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF4FE">
+<title>유키노의 생활 꿀팁 · 2026 설문·경품 자동 세팅 가이드</title>
+<meta name="description" content="하루 10분 세팅해 두면 내 비서 피클이 알아서 챙겨주는 2026 설문 · 경품 자동 루틴. PDF 받아서 피클 채팅창에 올리면 바로 시작 · 무료.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="유키노의 생활 꿀팁">
+<meta property="og:title" content="2026 설문 · 경품 자동 세팅 가이드 (무료 PDF)">
+<meta property="og:description" content="PDF 받아서 피클 채팅창에 올리면 끝. 설문 패널 추천 코드 + 매일 10분 무인증 경품 루틴.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --bg-top:#E4F1FD;
+    --bg-bottom:#F7FBFF;
+    --surface:#FFFFFF;
+    --line:rgba(27,43,69,.07);
+    --line-strong:rgba(27,43,69,.12);
+    --ink:#1B2B45;
+    --ink-2:#54657F;
+    --ink-3:#8A99AE;
+    --sky:#4E9FDD;
+    --sky-deep:#2C77B4;
+    --sky-soft:#E9F4FD;
+    --sky-line:#CFE5F7;
+    --radius:20px;
+    --shadow:0 1px 2px rgba(27,43,69,.04), 0 12px 28px -20px rgba(27,43,69,.35);
+    --shadow-soft:0 1px 2px rgba(27,43,69,.03), 0 8px 20px -16px rgba(27,43,69,.30);
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%;}
+  html,body{margin:0;padding:0;}
+  body{
+    min-height:100vh;
+    min-height:100svh;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #D9ECFB 0%, rgba(217,236,251,0) 62%),
+      linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 46%, #FFFFFF 100%);
+    background-repeat:no-repeat;
+    color:var(--ink);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    letter-spacing:-.012em;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    -webkit-tap-highlight-color:transparent;
+    padding:calc(24px + env(safe-area-inset-top)) 18px calc(26px + env(safe-area-inset-bottom));
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+  }
+  .page{width:100%;max-width:430px;}
+
+  /* ── 프로필 ───────────────────────────── */
+  .profile{
+    display:flex;align-items:center;gap:12px;
+    padding:2px 2px 0;
+  }
+  .avatar{
+    width:52px;height:52px;border-radius:50%;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(145deg,#8FCDF0 0%,#5AA6DE 55%,#3B87C6 100%);
+    box-shadow:0 0 0 3px #FFFFFF, 0 0 0 4px rgba(78,159,221,.28), 0 6px 14px -8px rgba(44,119,180,.6);
+  }
+  .avatar svg{width:26px;height:26px;display:block;color:#fff;}
+  .who{min-width:0;}
+  .who .name{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+  .who .handle{font-size:13px;color:var(--ink-3);margin-top:1px;}
+
+  /* ── 인트로 ───────────────────────────── */
+  .intro{margin-top:22px;}
+  .intro h1{
+    margin:0;
+    font-size:clamp(20px,5.6vw,23px);
+    line-height:1.38;
+    font-weight:800;
+    letter-spacing:-.035em;
+    color:var(--ink);
+  }
+  .intro h1 .accent{
+    color:var(--sky-deep);
+    background:linear-gradient(180deg,rgba(126,196,238,0) 62%,rgba(126,196,238,.34) 62%,rgba(126,196,238,.34) 94%,rgba(126,196,238,0) 94%);
+    padding:0 1px;
+  }
+  .intro .sub{
+    margin:11px 0 0;
+    font-size:13.5px;
+    line-height:1.55;
+    color:var(--ink-2);
+  }
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+  .pill{
+    font-size:11.5px;font-weight:600;color:var(--sky-deep);
+    background:rgba(255,255,255,.75);
+    border:1px solid var(--sky-line);
+    border-radius:999px;padding:4px 9px;
+    backdrop-filter:blur(4px);
+  }
+
+  /* ── 메인 다운로드 카드 ────────────────── */
+  .dl{
+    display:block;margin-top:20px;
+    background:var(--surface);
+    border:1px solid var(--sky-line);
+    border-radius:var(--radius);
+    padding:16px;
+    box-shadow:var(--shadow);
+    text-decoration:none;color:inherit;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .dl:active{transform:scale(.992);}
+  .dl .top{display:flex;align-items:center;gap:12px;}
+  .dl .ico{
+    width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(150deg,#EAF5FE,#D8EBFA);
+    border:1px solid var(--sky-line);
+    font-size:22px;line-height:1;
+  }
+  .dl .ttl{min-width:0;}
+  .dl .ttl b{
+    display:block;font-size:15px;font-weight:700;letter-spacing:-.025em;color:var(--ink);
+    line-height:1.35;
+  }
+  .dl .ttl small{
+    display:block;margin-top:3px;font-size:11.5px;color:var(--ink-3);letter-spacing:-.01em;
+  }
+  .dl .meta{
+    margin:12px 0 0;font-size:11.5px;color:var(--ink-2);
+    display:flex;flex-wrap:wrap;gap:4px 8px;
+  }
+  .dl .meta span{white-space:nowrap;}
+  .dl .meta i{color:var(--sky);font-style:normal;font-weight:700;}
+  .dl .btn{
+    margin-top:14px;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    height:50px;border-radius:15px;
+    background:linear-gradient(135deg,#6FBBEA 0%,#4E9FDD 48%,#3A88C8 100%);
+    color:#fff;font-size:15.5px;font-weight:800;letter-spacing:-.02em;
+    box-shadow:0 8px 18px -10px rgba(44,119,180,.95), inset 0 1px 0 rgba(255,255,255,.32);
+  }
+  .dl .btn svg{width:17px;height:17px;}
+  .dl .hint{
+    margin-top:9px;text-align:center;font-size:11px;color:var(--ink-3);letter-spacing:-.01em;
+  }
+
+  /* ── 스텝 ─────────────────────────────── */
+  .steps{
+    margin-top:14px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:16px 16px 8px;
+    box-shadow:var(--shadow-soft);
+  }
+  .label{
+    margin:0 0 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--sky-deep);text-transform:uppercase;
+  }
+  .step{display:flex;gap:11px;align-items:flex-start;padding:0 0 12px;}
+  .step .n{
+    width:22px;height:22px;border-radius:50%;flex:0 0 auto;margin-top:1px;
+    display:grid;place-items:center;
+    background:var(--sky-soft);color:var(--sky-deep);
+    border:1px solid var(--sky-line);
+    font-size:11.5px;font-weight:800;
+  }
+  .step p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2);}
+  .step p b{color:var(--ink);font-weight:700;}
+  .step p code{
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--sky-deep);
+    background:var(--sky-soft);border-radius:6px;padding:1px 6px;
+  }
+
+  /* ── 링크 ─────────────────────────────── */
+  .link{
+    display:flex;align-items:center;gap:11px;
+    margin-top:14px;padding:14px 15px;
+    background:rgba(255,255,255,.82);
+    border:1px solid var(--line);
+    border-radius:16px;
+    text-decoration:none;color:inherit;
+    box-shadow:var(--shadow-soft);
+    transition:border-color .16s ease, transform .16s ease;
+  }
+  .link:active{transform:scale(.994);}
+  .link .k{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:var(--sky-soft);color:var(--sky-deep);
+    font-size:16px;font-weight:800;
+  }
+  .link .tx{min-width:0;flex:1;}
+  .link .tx b{display:block;font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-.02em;}
+  .link .tx small{display:block;margin-top:1px;font-size:11.5px;color:var(--ink-3);}
+  .link .arrow{color:var(--sky);font-size:16px;font-weight:700;flex:0 0 auto;}
+
+  /* ── 푸터 ─────────────────────────────── */
+  .foot{
+    margin:20px 4px 0;text-align:center;
+    font-size:11px;line-height:1.7;color:var(--ink-3);letter-spacing:-.01em;
+  }
+  .foot b{color:var(--ink-2);font-weight:600;}
+  .foot a{color:var(--sky-deep);text-decoration:none;font-weight:600;}
+  .dot{display:inline-block;padding:0 4px;color:var(--sky-line);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<main class="page">
+
+  <header class="profile">
+    <span class="avatar" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M12 2.6v18.8M4.2 7.3l15.6 9.4M19.8 7.3 4.2 16.7"/>
+        <path d="M12 6.2 9.6 4M12 6.2 14.4 4M12 17.8 9.6 20M12 17.8l2.4 2.2"/>
+      </svg>
+    </span>
+    <div class="who">
+      <div class="name">유키노의 생활 꿀팁</div>
+      <div class="handle">@kirakira.note</div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h1>하루 10분 세팅해 두면<br>내 비서 피클이 알아서 챙겨주는<br><span class="accent">2026 설문 · 경품 자동 루틴</span></h1>
+    <p class="sub">아래 PDF를 받아서 피클 채팅창에 올리면 바로 시작할 수 있어요 · 무료</p>
+    <div class="pills">
+      <span class="pill">설문 패널 4곳 추천 코드</span>
+      <span class="pill">매일 10분 무인증 경품</span>
+      <span class="pill">복붙용 프롬프트</span>
+    </div>
+  </section>
+
+  <a class="dl" href="guide.pdf" download="유키의_2026_설문_경품_세팅가이드.pdf" aria-label="2026 설문·경품 자동 세팅 가이드 PDF 받기">
+    <span class="top">
+      <span class="ico" aria-hidden="true">📘</span>
+      <span class="ttl">
+        <b>2026 설문 · 경품 자동 세팅 가이드 PDF</b>
+        <small>받아서 채팅창에 올리면 끝</small>
+      </span>
+    </span>
+    <span class="meta">
+      <span>A4 6쪽</span><i>·</i>
+      <span>추천코드 포함</span><i>·</i>
+      <span>바로 적용 프롬프트 수록</span>
+    </span>
+    <span class="btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v13"/><path d="m6.6 11.8 5.4 5.4 5.4-5.4"/></svg>
+      받기
+    </span>
+    <span class="hint">아이폰은 위 버튼 → 공유 → “파일에 저장”</span>
+  </a>
+
+  <section class="steps" aria-labelledby="stepsLabel">
+    <p class="label" id="stepsLabel">사용법 4스텝</p>
+    <div class="step"><span class="n">1</span><p>위 버튼 눌러 <b>PDF 받기</b></p></div>
+    <div class="step"><span class="n">2</span><p><b>피클 채팅방</b>에 PDF 파일 올리기</p></div>
+    <div class="step"><span class="n">3</span><p><code>"이대로 세팅해줘"</code> 보내면 끝!</p></div>
+    <div class="step"><span class="n">4</span><p>도움되면 <b>스레드(@kirakira.note)</b>에도 놀러오기</p></div>
+  </section>
+
+  <a class="link" href="https://www.threads.net/@kirakira.note" target="_blank" rel="noopener" aria-label="스레드 @kirakira.note 보러가기">
+    <span class="k" aria-hidden="true">@</span>
+    <span class="tx">
+      <b>Threads @kirakira.note 보러가기</b>
+      <small>매일 쓰는 생활 꿀팁 올리고 있어요</small>
+    </span>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+
+  <p class="foot">
+    무료 배포<span class="dot">·</span>유키노의 생활 꿀팁 <a href="https://www.threads.net/@kirakira.note" target="_blank" rel="noopener">@kirakira.note</a><br>
+    적립·환급 조건은 각 사이트 공지 기준이며, 이벤트에 따라 달라질 수 있어요.
+  </p>
+
+</main>
+</body>
+</html>
