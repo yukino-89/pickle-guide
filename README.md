@@ -4,3 +4,4 @@
 
 - `index.html` : 랜딩 페이지
 - `guide.pdf`  : 2026 설문·경품 자동 세팅 가이드 (A4 6쪽)
+- `winter-pick/index.html` : 겨울 살림·보습 큐레이션 → https://yukino-89.github.io/pickle-guide/winter-pick/

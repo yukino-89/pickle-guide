@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>겨울 살림·보습 큐레이션</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-sub: #eef0f4;
+      --text: #17191c;
+      --text-sub: #5c6370;
+      --border: #e3e6ec;
+      --accent: #03c75a;
+      --accent-text: #ffffff;
+      --chip-bg: #ffffff;
+      --chip-active-bg: #17191c;
+      --chip-active-text: #ffffff;
+      --badge-bg: #eafaf1;
+      --badge-text: #028f40;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] {
+      --bg: #111316;
+      --surface: #1b1e23;
+      --surface-sub: #252930;
+      --text: #f1f3f5;
+      --text-sub: #9aa2b1;
+      --border: #2a2f38;
+      --accent: #03c75a;
+      --accent-text: #ffffff;
+      --chip-bg: #1b1e23;
+      --chip-active-bg: #f1f3f5;
+      --chip-active-text: #111316;
+      --badge-bg: rgba(3, 199, 90, 0.14);
+      --badge-text: #3ee082;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .wrap {
+      max-width: 440px;
+      margin: 0 auto;
+      padding: calc(16px + env(safe-area-inset-top)) 16px 24px;
+    }
+
+    /* 헤더 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .header-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+    }
+
+    .header p {
+      margin-top: 5px;
+      font-size: 13px;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .theme-btn {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* 카테고리 필터 */
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-btn {
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--chip-active-bg);
+      color: var(--chip-active-text);
+      border-color: var(--chip-active-bg);
+    }
+
+    /* 상품 리스트 */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 3px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .price del {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-sub);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+
+    .card-store {
+      font-size: 11.5px;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+    }
+
+    .card-reason {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .link-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 14px;
+      border-radius: 10px;
+      transition: opacity 0.15s ease;
+    }
+
+    .link-btn:active {
+      opacity: 0.85;
+    }
+
+    /* 하단 제휴/안내 문구 */
+    .footer-notice {
+      margin-top: 24px;
+      padding: 14px;
+      background: var(--surface-sub);
+      border-radius: 12px;
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .footer-notice strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 4px;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div>
+        <span class="header-kicker">1~3만 원대 · 9가지</span>
+        <h1>겨울에 자주 손이 가는 것들<br>보습·방한·살림 모음</h1>
+        <p>겨울만 되면 다시 찾게 되는 물건들을 가격대와 쓰는 자리별로 모았어요.</p>
+      </div>
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="테마 전환">🌙</button>
+    </header>
+
+    <nav class="filter-bar" aria-label="카테고리 필터">
+      <button type="button" class="filter-btn active" data-cat="전체">전체</button>
+      <button type="button" class="filter-btn" data-cat="보습">보습</button>
+      <button type="button" class="filter-btn" data-cat="방한">방한</button>
+      <button type="button" class="filter-btn" data-cat="생활">생활</button>
+      <button type="button" class="filter-btn" data-cat="주방">주방</button>
+    </nav>
+
+    <section class="card-list" id="cardList"></section>
+
+    <footer class="footer-notice">
+      <strong>대리 구매 및 제휴 안내</strong>
+      이 페이지는 네이버 쇼핑 커넥트 활동의 일환으로, 링크를 통해 구매가 이루어질 경우 일정액의 수수료를 제공받습니다. 별도의 대리 구매는 진행하지 않으며, 가격·할인율·재고는 판매처 사정에 따라 바뀔 수 있습니다. 구매 전 상품 페이지에서 최종 가격을 확인해 주세요.
+    </footer>
+  </main>
+
+  <script>
+    const PRODUCTS = [
+      {
+        category: "보습",
+        title: "이니스프리 유채꿀 립밤 (초보습) 3.5g, 2개",
+        store: "이니스프리 · 평점 4.91 · 리뷰 8,028",
+        price: "14,000원",
+        oldPrice: "20,000원",
+        reason: "2개입이라 가방에 하나, 책상에 하나 두기 좋아요. 겨울에 입술이 자꾸 갈라질 때 가장 먼저 손이 가는 쪽입니다.",
+        url: "https://naver.me/GJZyJ0wS"
+      },
+      {
+        category: "보습",
+        title: "헤트라스 퍼퓸 실키 촉감 핸드크림 50ml 선물세트 (호텔우드)",
+        store: "헤트라스",
+        price: "9,800원",
+        oldPrice: "16,500원",
+        reason: "손 씻고 나면 금방 당기는 계절이라, 큰 용량 하나를 세면대 옆에 두고 쓰기 좋습니다. 향이 진하지 않은 우드 계열이에요.",
+        url: "https://naver.me/GQGbni6T"
+      },
+      {
+        category: "방한",
+        title: "스파오 베이직 퍼플리스 집업 SPFZG4TC01",
+        store: "스파오 · 평점 4.85 · 리뷰 10,409",
+        price: "26,910원",
+        oldPrice: "29,900원",
+        reason: "패딩은 아직 부하고 니트만 입기엔 아침이 쌀쌀한 날, 그 사이를 채우는 한 겹이에요. 색상 선택지가 많습니다.",
+        url: "https://naver.me/GKIAi0l5"
+      },
+      {
+        category: "방한",
+        title: "4켤레 털빠짐 없는 논슬립 무압박 수면양말 세트",
+        store: "삭피엔스",
+        price: "10,000원",
+        oldPrice: "18,900원",
+        reason: "발끝이 시려서 잘 못 자는 날, 조이는 게 싫을 때 고르기 좋은 무압박·논슬립 타입입니다. 4켤레라 돌려 신기 편해요.",
+        url: "https://naver.me/xsZaM4ai"
+      },
+      {
+        category: "생활",
+        title: "듀플렉스 무드등 초음파 통세척 가습기 3.5L DP-G50UH",
+        store: "듀플렉스몰 · 평점 4.81 · 리뷰 21,995",
+        price: "23,800원",
+        oldPrice: "36,900원",
+        reason: "보일러를 틀면 밤에 목이 칼칼해질 때 쓰기 좋은 3.5L. 물통을 통째로 분리해 씻을 수 있는 구조라 물때 관리가 덜 번거롭습니다.",
+        url: "https://naver.me/52aUmB2S"
+      },
+      {
+        category: "생활",
+        title: "헤트라스 프리미엄 대용량 디퓨저 500ml x 3개 선물세트",
+        store: "헤트라스",
+        price: "25,800원",
+        oldPrice: "52,500원",
+        reason: "겨울엔 환기를 자주 못 해서 현관·거실 냄새가 신경 쓰이죠. 500ml 세 개라 방마다 하나씩 두기 좋습니다.",
+        url: "https://naver.me/5FDsUrGO"
+      },
+      {
+        category: "생활",
+        title: "퓨랩 숨쉬기 편한 덴탈형 KF94 마스크 L, 100개",
+        store: "퓨랩 · 평점 4.84 · 리뷰 13,937",
+        price: "25,550원",
+        oldPrice: "26,900원",
+        reason: "겨울 외출용으로 100매 쟁여두는 쪽. 덴탈형이라 안경이 덜 습하고 숨쉬기 편한 편입니다.",
+        url: "https://naver.me/xWIQ25o7"
+      },
+      {
+        category: "생활",
+        title: "따사룸 강아지 미끄럼방지 롤매트 마블아이보리 110x50x0.6cm",
+        store: "따사룸",
+        price: "12,900원",
+        oldPrice: "15,600원",
+        reason: "장판이 미끄러워서 강아지가 관절을 접질리는 게 걱정될 때 까는 매트입니다. 필요한 길이만큼 잘라 쓰는 롤 타입이에요.",
+        url: "https://naver.me/xtN2hWyw"
+      },
+      {
+        category: "주방",
+        title: "에코버 제로 올인원 식기세척기세제 무향 25개입, 2개",
+        store: "에코버 공식스토어 · 평점 4.91 · 리뷰 11,150",
+        price: "35,900원",
+        oldPrice: "56,000원",
+        reason: "매번 마트에서 사지 않고 한 번에 쟁여두는 쪽이 편한 소모품입니다. 무향이라 냄새에 예민할 때도 부담이 적어요.",
+        url: "https://naver.me/5Vx7kVoy"
+      }
+    ];
+
+    const cardListEl = document.getElementById("cardList");
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const themeToggleBtn = document.getElementById("themeToggle");
+
+    let currentCat = "전체";
+
+    function renderCards(category) {
+      const items = category === "전체"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === category);
+
+      cardListEl.innerHTML = items.map((item) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="cat-tag">${item.category}</span>
+            <span class="price">${item.price}${item.oldPrice ? `<del>${item.oldPrice}</del>` : ""}</span>
+          </div>
+          <h2 class="card-title">${item.title}</h2>
+          <p class="card-store">${item.store}</p>
+          <p class="card-reason">${item.reason}</p>
+          <a
+            class="link-btn"
+            href="${item.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >상품 보러가기</a>
+        </article>
+      `).join("");
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderCards(currentCat);
+      });
+    });
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      themeToggleBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyTheme(prefersDark ? "dark" : "light");
+
+    themeToggleBtn.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+
+    renderCards(currentCat);
+  </script>
+</body>
+</html>
