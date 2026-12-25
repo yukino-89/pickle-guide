@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#E4F1FD">
 <title>키라키라의 실험실</title>
-<meta name="description" content="직접 따져보고 굴려보는 사주 · 가성비 꿀템 기록. 무료 사주 리포트와 가성비 꿀템을 한곳에 모았어요.">
+<meta name="description" content="키라키라의 실험실 — 30쪽 맞춤 사주 리포트(4,900원)와 가성비 꿀템을 한곳에 모았어요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="키라키라의 실험실">
 <meta property="og:title" content="키라키라의 실험실">
-<meta property="og:description" content="직접 따져보고 굴려보는 사주 · 가성비 꿀템 기록 🩵">
+<meta property="og:description" content="키라키라의 실험실 — 30쪽 맞춤 사주 리포트(4,900원)와 가성비 꿀템을 한곳에 모았어요.">
 <meta property="og:url" content="https://yukino-89.github.io/pickle-guide/lab/">
+<meta property="og:image" content="https://yukino-89.github.io/pickle-guide/lab/sample/cover.jpg">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://yukino-89.github.io/pickle-guide/lab/sample/cover.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%234E9FDD'/%3E%3Cpath d='M11 4.2c.36 3.9 1.6 5.14 5.5 5.5-3.9.36-5.14 1.6-5.5 5.5-.36-3.9-1.6-5.14-5.5-5.5 3.9-.36 5.14-1.6 5.5-5.5Z' fill='%23fff'/%3E%3Ccircle cx='17.6' cy='16.4' r='1.7' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -118,7 +120,7 @@
     border-radius:999px;padding:2px 9px;
   }
   .title{
-    display:block;margin-top:8px;
+    display:block;margin:8px 0 0;
     font-size:16px;line-height:1.38;font-weight:800;letter-spacing:-.025em;
     color:var(--ink);word-break:keep-all;
   }
@@ -132,6 +134,7 @@
     display:flex;align-items:center;justify-content:center;gap:6px;
     height:46px;border-radius:14px;
     font-size:14.5px;font-weight:800;letter-spacing:-.02em;
+    text-decoration:none;
   }
   .cta svg{width:16px;height:16px;display:block;}
   .cta--ghost{
@@ -140,35 +143,112 @@
     border:1px solid var(--sky-line);
   }
 
-  /* ── 대표(오픈 준비 중) 카드 ─────────────── */
-  .card--soon{
+  /* ── 대표(사주 리포트) 카드 ─────────────── */
+  .card--feature{
     border:1px solid var(--sky-line);
     background:linear-gradient(180deg,#FFFFFF 0%,#F1F8FF 100%);
     box-shadow:var(--shadow);
+    padding:16px 16px 15px;
   }
-  .card--soon .ico{
+  .card--feature .ico{
     background:linear-gradient(150deg,#EDF7FF,#D6E9F9);
     color:var(--sky-deep);
     border-color:var(--sky-line);
   }
-  .label--soon{
+  .card--feature .title{font-size:17.5px;color:var(--ink);}
+  .label--feature{
     color:var(--sky-deep);
     background:var(--sky-soft);
     border-color:var(--sky-line);
-    display:inline-flex;align-items:center;gap:5px;
   }
-  .label--soon svg{width:12px;height:12px;display:block;color:var(--sky);}
-  .card--soon .title{font-size:17.5px;color:var(--ink);}
-  .soon-bar{
-    margin-top:14px;
-    display:flex;align-items:center;justify-content:center;gap:6px;
-    height:48px;border-radius:14px;
-    font-size:13.5px;font-weight:700;letter-spacing:-.01em;
-    color:var(--sky-deep);
-    background:rgba(233,244,253,.75);
-    border:1px solid var(--sky-line);
+
+  /* 샘플 미리보기 4컷 (표지 · 원국표 · 06쪽 · 2027) */
+  .shots{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+    margin-top:9px;
   }
-  .soon-bar svg{width:14px;height:14px;display:block;}
+  .shot{display:flex;flex-direction:column;gap:5px;min-width:0;text-decoration:none;}
+  .shot img{
+    width:100%;height:auto;aspect-ratio:84/119;object-fit:cover;display:block;
+    border-radius:10px;border:1px solid var(--sky-line);background:#EDF7FF;
+    box-shadow:0 5px 12px -9px rgba(27,43,69,.5);
+    transition:transform .16s ease;
+  }
+  .shot:active img{transform:scale(.97);}
+  .shot:focus-visible{outline:3px solid rgba(78,159,221,.55);outline-offset:2px;border-radius:12px;}
+  .shot span{
+    font-size:10.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35;
+    text-align:center;color:var(--ink-2);white-space:nowrap;
+  }
+  .shots-note{
+    display:flex;justify-content:center;
+    margin:9px 0 0;text-align:center;
+    font-size:11px;line-height:1.5;letter-spacing:-.01em;color:var(--ink-3);
+  }
+  .teaser-badge{
+    display:inline-flex;align-items:center;
+    padding:3px 10px;border-radius:999px;
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;
+    color:var(--sky-deep);background:var(--sky-soft);border:1px solid var(--sky-line);
+  }
+
+  /* 버튼 2개 */
+  .cta-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:13px;}
+  .cta-row .cta{
+    margin-top:0;height:48px;padding:0 12px;
+    font-size:13.5px;white-space:nowrap;
+    box-shadow:none;
+  }
+  .cta--primary{
+    background:linear-gradient(135deg,#4E9FDD 0%,#2F88C9 100%);
+    color:#FFFFFF;
+    border:1px solid #2F88C9;
+    box-shadow:0 8px 18px -10px rgba(44,119,180,.85);
+  }
+  .cta--primary svg{width:15px;height:15px;display:block;}
+  .cta--primary:active,.cta--ghost:active{transform:scale(.985);}
+  .trust{
+    margin:9px 0 0;text-align:center;
+    font-size:11.5px;line-height:1.5;letter-spacing:-.01em;
+    color:var(--ink-3);word-break:keep-all;
+  }
+
+  /* 미리보기 확대(JS 없는 CSS 라이트박스) */
+  .lightbox{
+    position:fixed;inset:0;z-index:50;
+    display:none;align-items:center;justify-content:center;
+    padding:20px;
+  }
+  .lightbox:target{display:flex;}
+  .lightbox-backdrop{
+    position:absolute;inset:0;background:rgba(13,28,48,.74);
+    -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  }
+  .lightbox figure{
+    position:relative;margin:0;
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    max-width:min(100%,430px);
+  }
+  .lightbox img{
+    display:block;width:auto;height:auto;
+    max-width:100%;max-height:calc(100vh - 100px);max-height:calc(100svh - 100px);
+    border-radius:14px;background:#FFFFFF;
+    box-shadow:0 20px 50px -20px rgba(0,0,0,.65);
+  }
+  .lightbox figcaption{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    width:100%;font-size:12px;font-weight:600;letter-spacing:-.01em;color:#EAF4FD;
+  }
+  .lightbox-close{
+    display:inline-flex;align-items:center;flex:0 0 auto;
+    padding:7px 13px;border-radius:999px;
+    background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);
+    color:#FFFFFF;font-size:12px;font-weight:700;text-decoration:none;
+  }
+
+  @media (max-width:349px){
+    .cta-row{grid-template-columns:minmax(0,1fr);}
+  }
 
   /* ── 제휴 상품 블록 ────────────────────── */
   .ad-block{display:flex;flex-direction:column;gap:10px;}
@@ -236,8 +316,8 @@
 
   <section class="links" aria-label="링크 모음">
 
-    <!-- 1. 대표 카드 · 오픈 준비 중 -->
-    <div class="card card--soon" role="note" aria-label="오픈 준비 중 · 30쪽 맞춤 사주책 PDF 4,900원 · 가상 예시 샘플 · 신청 폼 준비 중">
+    <!-- 1. 대표 카드 · 30쪽 맞춤 사주 리포트 (4,900원) -->
+    <article class="card card--feature" aria-labelledby="saju-title">
       <div class="card-top">
         <span class="ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -246,21 +326,76 @@
           </svg>
         </span>
         <span class="body">
-          <span class="label label--soon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg>
-            커피 한 잔 값 · 오픈 준비 중
-          </span>
-          <span class="title">30쪽 맞춤 사주책 PDF · 4,900원</span>
-          <span class="sub">가상 예시 샘플 · 신청 폼 준비 중</span>
+          <span class="label label--feature">☕ 커피 한 잔 값 · 신청 가능</span>
+          <h2 class="title" id="saju-title">사주 리포트 핵심 요약 (30쪽 PDF) · 4,900원</h2>
+          <span class="sub">2027 정미년 월별 흐름까지 · 신청 후 맞춤 제작·이메일 발송</span>
         </span>
       </div>
-      <span class="soon-bar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.2" y="10.6" width="13.6" height="9.4" rx="2.2"/><path d="M8.4 10.6V8a3.6 3.6 0 0 1 7.2 0v2.6"/></svg>
-        샘플 공개 후 링크가 연결돼요
-      </span>
+
+      <!-- 샘플 미리보기 4컷: 표지 · 원국표 · 06쪽 · 2027 (전체 30쪽 중 맛보기 PDF는 1~3쪽만) -->
+      <p class="shots-note">
+        <span class="teaser-badge">전체 30쪽 중 1~3쪽 맛보기 PDF · 주요 페이지 미리보기</span>
+      </p>
+      <div class="shots" id="shots" aria-label="샘플 미리보기 4컷 (서윤 · 가상 예시본)">
+        <a class="shot" href="#shot-cover" aria-label="표지 크게 보기">
+          <img src="./sample/thumb_cover.webp" width="420" height="595" alt="사주 리포트 표지 미리보기" loading="lazy" decoding="async">
+          <span>표지</span>
+        </a>
+        <a class="shot" href="#shot-chart" aria-label="원국표 크게 보기">
+          <img src="./sample/thumb_chart.webp" width="420" height="595" alt="사주 원국표 페이지 미리보기 (04쪽)" loading="lazy" decoding="async">
+          <span>원국표</span>
+        </a>
+        <a class="shot" href="#shot-p06" aria-label="06쪽 일간 풀이 크게 보기">
+          <img src="./sample/thumb_p06.webp" width="420" height="595" alt="일간(신금) 풀이 페이지 미리보기 (06쪽)" loading="lazy" decoding="async">
+          <span>06쪽</span>
+        </a>
+        <a class="shot" href="#shot-d2027" aria-label="2027 달력 크게 보기">
+          <img src="./sample/thumb_d2027.webp" width="420" height="595" alt="2027년 7~12월 월별 달력 페이지 미리보기 (22쪽)" loading="lazy" decoding="async">
+          <span>2027</span>
+        </a>
+      </div>
+      <p class="shots-note"><span>서윤 · 가상 예시본 · 눌러서 크게 보기</span></p>
+
+      <div class="cta-row">
+        <a class="cta cta--ghost" href="./sample/seoyoon-preview-3p.pdf" target="_blank" rel="noopener">목차·미리보기 PDF (3쪽)</a>
+        <a class="cta cta--primary" href="https://docs.google.com/forms/d/e/1FAIpQLScYdEnIGm0N0cAfqCgQyCGu3qQQaJ3XO-igKjxkT57s9XW3PQ/viewform" target="_blank" rel="noopener noreferrer">4,900원 신청하기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 5.4h10.2v10.2"/><path d="M18.4 5.6 5.8 18.2"/></svg>
+        </a>
+      </div>
+      <p class="trust">신청 완료 화면에서 계좌 안내가 표시돼요 · 개인정보 제작 후 파기</p>
+    </article>
+
+    <!-- 샘플 미리보기 라이트박스 4컷 (JS 없이 :target으로만 열림 · 3쪽 PDF는 1~3쪽만 공개) -->
+    <div class="lightbox" id="shot-cover" role="dialog" aria-modal="true" aria-label="표지 크게 보기">
+      <a class="lightbox-backdrop" href="#shots" aria-label="닫기"></a>
+      <figure>
+        <img src="./sample/cover.jpg" width="1200" height="1700" alt="사주 리포트 표지 · 서윤 가상 예시본" loading="lazy" decoding="async">
+        <figcaption><span>표지 · 서윤 가상 예시본</span><a class="lightbox-close" href="#shots">닫기 ✕</a></figcaption>
+      </figure>
+    </div>
+    <div class="lightbox" id="shot-chart" role="dialog" aria-modal="true" aria-label="원국표 크게 보기">
+      <a class="lightbox-backdrop" href="#shots" aria-label="닫기"></a>
+      <figure>
+        <img src="./sample/chart.jpg" width="1200" height="1700" alt="사주 원국표 페이지 (04쪽) · 서윤 가상 예시본" loading="lazy" decoding="async">
+        <figcaption><span>원국표 (04쪽) · 서윤 가상 예시본</span><a class="lightbox-close" href="#shots">닫기 ✕</a></figcaption>
+      </figure>
+    </div>
+    <div class="lightbox" id="shot-p06" role="dialog" aria-modal="true" aria-label="06쪽 일간 풀이 크게 보기">
+      <a class="lightbox-backdrop" href="#shots" aria-label="닫기"></a>
+      <figure>
+        <img src="./sample/p06.jpg" width="1200" height="1700" alt="일간(신금) 풀이 페이지 (06쪽) · 서윤 가상 예시본" loading="lazy" decoding="async">
+        <figcaption><span>06쪽 일간 풀이 · 서윤 가상 예시본</span><a class="lightbox-close" href="#shots">닫기 ✕</a></figcaption>
+      </figure>
+    </div>
+    <div class="lightbox" id="shot-d2027" role="dialog" aria-modal="true" aria-label="2027 달력 크게 보기">
+      <a class="lightbox-backdrop" href="#shots" aria-label="닫기"></a>
+      <figure>
+        <img src="./sample/2027.jpg" width="1200" height="1700" alt="2027년 7~12월 월별 달력 페이지 (22쪽) · 서윤 가상 예시본" loading="lazy" decoding="async">
+        <figcaption><span>2027 달력 (22쪽) · 서윤 가상 예시본</span><a class="lightbox-close" href="#shots">닫기 ✕</a></figcaption>
+      </figure>
     </div>
 
-    <!-- 2. 토스쇼핑 쉐어링크 -->
+    <!-- ══ AD-CARD START · 2. 토스쇼핑 쉐어링크 제휴 카드 (통째로 제거할 때 이 주석~AD-CARD END까지) ══ -->
     <section class="ad-block" aria-label="토스쇼핑 쉐어링크 꿀템">
       <p class="disclosure">[광고] 토스쇼핑 쉐어링크 활동으로, 링크 구매 시 수수료를 지급받습니다.</p>
       <a class="card card--item" href="https://toss.shopping/_m/90wpmm2j" target="_blank" rel="noopener noreferrer" aria-label="프로프룻 햇 부사사과 5kg · 토스쇼핑에서 보기">
@@ -278,6 +413,7 @@
         </span>
       </a>
     </section>
+    <!-- ══ AD-CARD END ══ -->
 
   </section>
 
