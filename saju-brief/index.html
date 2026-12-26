@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サジュブリーフ｜1秒でわかるあなたの日干（韓国式四柱推命）</title>
+<meta name="description" content="生年月日を入れるだけで、あなたの日干（甲〜癸）・命式・今日の運勢・2027年（丁未）のヒントがブラウザ内で1秒でわかります。登録不要・保存なし。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F8FC;
+    --card: #FFFFFF;
+    --ink: #183456;
+    --sub: #5A6E86;
+    --line: #DCE6F2;
+    --blue: #2E78C6;
+    --blue-soft: #E3F1FC;
+    --blue-dark: #1E5A9E;
+    --accent: #4E9FDD;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 64px;
+  }
+  .topbar {
+    height: 6px;
+    background: linear-gradient(90deg, #5CA8E8, #2E78C6);
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 28px 18px 0;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .brand-pill {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+  header p {
+    font-size: 13.5px;
+    color: var(--sub);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 20px rgba(24, 52, 86, 0.04);
+  }
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .opt {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sub);
+    background: #F1F5F9;
+    padding: 1px 7px;
+    border-radius: 6px;
+    margin-left: 6px;
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  input, select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 15px;
+    padding: 11px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    background: #FAFBFD;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s;
+  }
+  input:focus, select:focus {
+    border-color: var(--accent);
+    background: #FFFFFF;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 14px;
+    background: var(--blue);
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 6px;
+    transition: background .15s;
+  }
+  .btn:hover { background: var(--blue-dark); }
+  .btn-soft {
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 14px;
+    padding: 11px 14px;
+    margin-top: 10px;
+  }
+  .btn-soft:hover { background: #D3E7F9; }
+  .privacy {
+    font-size: 11.5px;
+    color: var(--sub);
+    text-align: center;
+    margin-top: 10px;
+  }
+  #result { display: none; }
+  .hero-stem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .stem-circle {
+    flex-shrink: 0;
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .stem-circle .kanji { font-size: 38px; line-height: 1; }
+  .stem-circle .kana { font-size: 11px; margin-top: 4px; font-weight: 500; opacity: 0.85; }
+  .stem-meta .kicker { font-size: 12px; color: var(--sub); font-weight: 700; }
+  .stem-meta .title { font-size: 20px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
+  .stem-meta .symbol { font-size: 13px; color: var(--blue); font-weight: 700; margin-top: 3px; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 14px 0 6px;
+  }
+  .pillar {
+    background: #F7FAFE;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .pillar .lbl { font-size: 11px; color: var(--sub); font-weight: 500; }
+  .pillar .gz { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; margin-top: 2px; }
+  .pillar .sub { font-size: 10.5px; color: var(--blue); margin-top: 2px; }
+  .solar-note {
+    font-size: 11.5px;
+    color: var(--sub);
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  .block {
+    background: #F7FAFE;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .block .b-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 5px;
+  }
+  .block p { font-size: 14px; color: var(--ink); }
+  .god-pill {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    margin-bottom: 6px;
+  }
+  .shop-title {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 4px;
+  }
+  .shop-sub {
+    font-size: 12.5px;
+    color: var(--sub);
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .item-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--ink);
+    margin-bottom: 10px;
+    background: #FAFBFD;
+    transition: border-color .15s, background .15s;
+  }
+  .item-link:hover { border-color: var(--accent); background: #FFFFFF; }
+  .item-link.featured { border-color: var(--accent); background: #F0F7FE; }
+  .item-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #183456;
+    background: #FCE588;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .item-name { font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .item-desc { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+  .item-price { font-size: 17px; font-weight: 700; color: var(--blue); white-space: nowrap; margin-left: 10px; }
+  .sns-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .sns-row a {
+    font-size: 12px;
+    color: var(--blue);
+    text-decoration: none;
+    background: var(--blue-soft);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  footer {
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--sub);
+    margin-top: 22px;
+    padding: 0 12px;
+  }
+  .toast {
+    display: none;
+    font-size: 12.5px;
+    color: #1E6B45;
+    background: #E2F5EA;
+    padding: 8px 12px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="wrap">
+  <header>
+    <div class="brand-pill">SAJU BRIEF｜無料ミニ診断</div>
+    <h1>1秒でわかる<br>あなたの「日干（にっかん）」</h1>
+    <p>難しい漢字なしで、今日の運勢と2027年（丁未）のヒントまで。<br>生年月日を入れるだけで、すぐ読めます。</p>
+  </header>
+
+  <section class="card">
+    <div class="field">
+      <label for="birthdate">生年月日（西暦）</label>
+      <input type="date" id="birthdate" min="1920-01-01" max="2030-12-31" value="1995-05-15">
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="birthtime">出生時間<span class="opt">任意</span></label>
+        <input type="time" id="birthtime">
+      </div>
+      <div class="field">
+        <label for="pref">出生地（経度補正）<span class="opt">任意</span></label>
+        <select id="pref"></select>
+      </div>
+    </div>
+    <button class="btn" id="calcBtn">無料で日干・運勢を見る</button>
+    <p class="privacy">🔒 入力した情報はブラウザ内だけで計算され、どこにも送信・保存されません。</p>
+  </section>
+
+  <section id="result">
+    <div class="card">
+      <div class="hero-stem">
+        <div class="stem-circle" id="stemCircle">
+          <div class="kanji" id="stemKanji">甲</div>
+          <div class="kana" id="stemKana">きのえ</div>
+        </div>
+        <div class="stem-meta">
+          <div class="kicker">あなたの日干（基本タイプ）</div>
+          <div class="title" id="stemTitle">—</div>
+          <div class="symbol" id="stemSymbol">—</div>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar"><div class="lbl">年柱</div><div class="gz" id="pYear">--</div><div class="sub" id="pYearSub">-</div></div>
+        <div class="pillar"><div class="lbl">月柱</div><div class="gz" id="pMonth">--</div><div class="sub" id="pMonthSub">-</div></div>
+        <div class="pillar"><div class="lbl">日柱</div><div class="gz" id="pDay">--</div><div class="sub" id="pDaySub">あなた</div></div>
+        <div class="pillar"><div class="lbl">時柱</div><div class="gz" id="pHour">不明</div><div class="sub" id="pHourSub">-</div></div>
+      </div>
+      <div class="solar-note" id="solarNote"></div>
+
+      <div class="block">
+        <div class="b-title">生まれ持った気質</div>
+        <p id="stemDesc"></p>
+      </div>
+
+      <div class="block">
+        <div class="b-title" id="todayTitle">今日の運気</div>
+        <div class="god-pill" id="todayGod"></div>
+        <p id="todayTip"></p>
+      </div>
+
+      <div class="block">
+        <div class="b-title">2027年（丁未・ひのとひつじ）のヒント</div>
+        <p id="y2027Tip"></p>
+      </div>
+
+      <button class="btn btn-soft" id="copyBtn">結果をコピーしてコメントで教える</button>
+      <div class="toast" id="toast">コピーしました！Instagram・Threadsのコメントに貼ってみてくださいね。</div>
+    </div>
+
+    <div class="card">
+      <div class="shop-title">もっと深く知りたい方へ（BOOTH）</div>
+      <div class="shop-sub">あなたの出生時間・出生地（真太陽時）まで反映した、個別PDFレポートです。</div>
+
+      <a class="item-link" href="https://yukino-atelier.booth.pm/items/9527799" target="_blank" rel="noopener">
+        <div>
+          <div class="item-name">2027年（丁未）要点ガイド（約30P）</div>
+          <div class="item-desc">結論からすぐ読めるやさしい日本語版PDF</div>
+        </div>
+        <div class="item-price">¥980</div>
+      </a>
+
+      <a class="item-link featured" href="https://yukino-atelier.booth.pm/items/9527840" target="_blank" rel="noopener">
+        <div>
+          <span class="item-badge">オープン特価</span>
+          <div class="item-name">韓国式サジュ完全版（約100P）</div>
+          <div class="item-desc">生まれ持った設計図・10年大運・2027年12か月</div>
+        </div>
+        <div class="item-price">¥2,980</div>
+      </a>
+
+      <div class="sns-row">
+        <a href="https://www.instagram.com/saju_brief/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.threads.com/@saju_brief" target="_blank" rel="noopener">Threads</a>
+        <a href="https://x.com/saju_brief" target="_blank" rel="noopener">X</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    ※本ツールは参考・エンタメ用の簡易診断です。医療・法律・投資の判断にはご利用いただけません。<br>
+    © SAJU BRIEF
+  </footer>
+</div>
+
+<script>
+const STEMS = ["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+const STEM_KANA = ["きのえ","きのと","ひのえ","ひのと","つちのえ","つちのと","かのえ","かのと","みずのえ","みずのと"];
+const BRANCHES = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+const BRANCH_ELEM = [4,2,0,0,2,1,1,2,3,3,2,4]; // 0木 1火 2土 3金 4水
+const BRANCH_MAIN_STEM = [9,5,0,1,4,2,3,5,6,7,4,8]; // 子癸 丑己 寅甲 卯乙 辰戊 巳丙 午丁 未己 申庚 酉辛 戌戊 亥壬
+
+const ELEM_STYLE = [
+  { name:"木", fg:"#2A764E", bg:"#E2F5EA" },
+  { name:"火", fg:"#BA523E", bg:"#FEECE8" },
+  { name:"土", fg:"#8E6830", bg:"#FCF3E0" },
+  { name:"金", fg:"#4E627C", bg:"#E8EFF8" },
+  { name:"水", fg:"#2668B0", bg:"#E0F0FD" },
+];
+
+const STEM_INFO = [
+  { title:"まっすぐ伸びる「大樹」", sym:"木（陽）｜誠実・向上心", desc:"自分の信念を持って、一歩ずつ上へ伸びていく人です。まわりから頼られやすく、正直で責任感が強い反面、折れるのが怖くてひとりで抱え込みがち。たまには風にゆだねて休むほど大きく育ちます。", y2027:"表現やアウトプットの年。頭の中だけで温めず、小さくても形にして出してみると新しい縁と評価が集まります。" },
+  { title:"しなやかに咲く「草花」", sym:"木（陰）｜柔軟・共感力", desc:"相手の気持ちにすっと寄り添い、どんな環境でも根を張る強さを持っています。見た目はやわらかくても、芯は意外としっかり者。無理に誰かと戦わず、心地よいご縁を選ぶほど自然と運が開けます。", y2027:"あなたの魅力や言葉が伝わりやすい年。ペースを乱されすぎないよう「今日はここまで」の線引きを味方に。" },
+  { title:"世界を照らす「太陽」", sym:"火（陽）｜明るさ・情熱", desc:"飾らずまっすぐで、いるだけでまわりの空気をあたためる人です。決断力と行動力があり、夢中になったときのパワーは抜群。ただ熱がこもりやすいので、意識してクールダウンする時間が大切です。", y2027:"仲間や競争も増えやすい活気のある年。全部自分で背負わず、役割を分けるほどラクに大きく進めます。" },
+  { title:"夜を灯す「ともしび」", sym:"火（陰）｜繊細・集中力", desc:"静かなあたたかさと、本質を見抜く鋭さをあわせ持つ人です。好きなこと・大切な人への集中力は誰にも負けません。まわりの空気に敏感になりやすいので、ひとりで静かに戻る時間がエネルギー源です。", y2027:"自分の軸やリズムが整いやすい年。焦って大きく変えるより、得意なことを丁寧に磨くと手応えが返ります。" },
+  { title:"どっしり構える「山」", sym:"土（陽）｜信頼・包容力", desc:"揺らがない安心感があり、まわりの人が自然と集まってくる存在です。一度決めたことを長く続ける力が魅力。慎重すぎて動き出しが遅れやすいときは、6割の準備で一歩踏み出してみるのがコツです。", y2027:"応援やヒントが入りやすい年。経験者のアドバイスを素直に取り入れると、停滞していた流れが軽く動き出します。" },
+  { title:"いのちを育む「大地」", sym:"土（陰）｜実務・やさしさ", desc:"細やかな気配りで、身近な人や仕事を着実に育てていく人です。現実的なバランス感覚に優れ、コツコツ積み上げる才能があります。抱え込みすぎて疲れる前に、小さく手放す練習をするとラクになります。", y2027:"学びや工夫が次の土台になる年。新しいやり方に飛びつくより、今ある強みを整えながら伸ばすのが吉です。" },
+  { title:"芯が通った「鋼・剣」", sym:"金（陽）｜決断・正義感", desc:"さっぱりとした性格で、白黒をはっきりつける行動派です。困難な場面ほど底力を発揮し、頼もしい存在になります。つい言い方がストレートになりすぎるときは、ひと呼吸だけ置くとさらに信頼が深まります。", y2027:"プレッシャーや役割が巡ってきやすい年。完璧を求めすぎず、頼れる人に相談しながら進めると成果が残ります。" },
+  { title:"磨かれて輝く「宝石」", sym:"金（陰）｜美意識・誠実", desc:"繊細なセンスとプライドを持ち、丁寧な仕事や美しいものに惹かれる人です。傷つきやすいぶん、人の痛みにもよく気づけます。自分を安売りせず、本当に大切にしたい環境を選ぶほど輝きが増します。", y2027:"自分のペースやルールを整える年。まわりと比べすぎず、毎日ひとつ「心地よい習慣」を守ると安定します。" },
+  { title:"自由に流れる「大河」", sym:"水（陽）｜知性・適応力", desc:"枠にとらわれず、大きな視点で物事をとらえるスケールの持ち主です。発想力とフットワークに優れ、変化の時代をしなやかに渡っていけます。方向が散らばりやすいときは、今のテーマを1つに絞ると加速します。", y2027:"仕事や現実面の手応えが出やすい年。思いつきだけで動かず、数字や期限をメモしてから進むと大吉です。" },
+  { title:"そっと潤す「雨露」", sym:"水（陰）｜知恵・癒やし", desc:"やわらかな観察力と深い感受性で、周囲を静かに潤していく人です。考え込むぶん、ひとつの分野をじっくり深める力があります。不安がふくらんだら、水辺やあたたかいお風呂でまず体をゆるめてあげて。", y2027:"身近な縁やお金の流れが動きやすい年。無理な約束や大きな出費はひと晩置いてから決めると安心です。" },
+];
+
+const GOD_NAMES = ["比肩","劫財","食神","傷官","偏財","正財","偏官","正官","偏印","印綬"];
+const GOD_TIPS = {
+  "比肩": "自分のペースを最優先にしてOK。マイペースに整えるほど調子が出ます。",
+  "劫財": "仲間やSNSでの情報交換が吉。ひとりで抱え込まず軽く相談してみて。",
+  "食神": "心地よい楽しみと充電の日。好きな飲み物やごはんでエネルギーを満たして。",
+  "傷官": "アイデアやセンスがきらりと光る日。言葉はひとことだけやさしく伝えて。",
+  "偏財": "縁や情報がおもしろく巡る日。出費だけひと呼吸おいて選べば安心です。",
+  "正財": "コツコツ積み重ねたことが形になりやすい日。堅実な一歩が実を結びます。",
+  "偏官": "やるべき事が集まりやすい日。優先順位を1つ決めると驚くほど進みます。",
+  "正官": "約束やルールを整えると心が落ち着く日。丁寧な連絡が信頼につながります。",
+  "偏印": "ひらめきや直感が冴える日。気になったことを少し調べてみるとヒントに。",
+  "印綬": "学び直しやインプットにぴったり。経験者の言葉を聞くと視野が広がります。",
+};
+
+const PREFS = [
+  ["北海道",141.35],["青森県",140.74],["岩手県",141.15],["宮城県",140.87],["秋田県",140.10],
+  ["山形県",140.36],["福島県",140.47],["茨城県",140.45],["栃木県",139.88],["群馬県",139.06],
+  ["埼玉県",139.65],["千葉県",140.12],["東京都",139.69],["神奈川県",139.64],["新潟県",139.02],
+  ["富山県",137.21],["石川県",136.63],["福井県",136.22],["山梨県",138.57],["長野県",138.18],
+  ["岐阜県",136.72],["静岡県",138.38],["愛知県",136.91],["三重県",136.51],["滋賀県",135.87],
+  ["京都府",135.76],["大阪府",135.50],["兵庫県",135.18],["奈良県",135.83],["和歌山県",135.17],
+  ["鳥取県",134.24],["島根県",133.05],["岡山県",133.93],["広島県",132.46],["山口県",131.47],
+  ["徳島県",134.56],["香川県",134.04],["愛媛県",132.77],["高知県",133.53],["福岡県",130.40],
+  ["佐賀県",130.30],["長崎県",129.87],["熊本県",130.71],["大分県",131.61],["宮崎県",131.42],
+  ["鹿児島県",130.56],["沖縄県",127.68]
+];
+
+const prefSel = document.getElementById("pref");
+prefSel.innerHTML = `<option value="135.00">未選択（標準時 135°）</option>` +
+  PREFS.map(([n, lon]) => `<option value="${lon}">${n}</option>`).join("");
+
+function tenGod(dayStem, otherStem) {
+  const de = Math.floor(dayStem / 2), dp = dayStem % 2;
+  const oe = Math.floor(otherStem / 2), op = otherStem % 2;
+  const diff = (oe - de + 5) % 5;
+  return GOD_NAMES[diff * 2 + (dp === op ? 0 : 1)];
+}
+
+function julianDayUTC(y, m, d, h) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + h / 24 + B - 1524.5;
+}
+
+function solarLonDeg(jd) {
+  const T = (jd - 2451545.0) / 36525.0;
+  let L0 = (280.46646 + 36000.76983 * T + 0.0003032 * T * T) % 360;
+  if (L0 < 0) L0 += 360;
+  const M = (357.52911 + 35999.05029 * T - 0.0001537 * T * T) * Math.PI / 180;
+  const C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * M)
+          + 0.000289 * Math.sin(3 * M);
+  const omega = (125.04 - 1934.136 * T) * Math.PI / 180;
+  let lam = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) % 360;
+  if (lam < 0) lam += 360;
+  return lam;
+}
+
+function eotMinutes(y, m, d, h) {
+  const dt = new Date(Date.UTC(y, m - 1, d, Math.floor(h), 0));
+  const start = new Date(Date.UTC(y, 0, 1));
+  const doy = (dt - start) / 86400000 + 1;
+  const B = (2 * Math.PI / 365) * (doy - 81);
+  return 9.87 * Math.sin(2 * B) - 7.53 * Math.cos(B) - 1.5 * Math.sin(B);
+}
+
+function dayGZIdx(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  const jdn = Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524;
+  return ((jdn + 49) % 60 + 60) % 60;
+}
+
+function calcPillars(y, m, d, hourStr, lonDeg) {
+  let hLocal = 12, minLocal = 0;
+  const hasTime = Boolean(hourStr);
+  if (hasTime) {
+    const parts = hourStr.split(":").map(Number);
+    hLocal = parts[0]; minLocal = parts[1];
+  }
+  const jdUTC = julianDayUTC(y, m, d, hLocal + minLocal / 60 - 9);
+  const lam = solarLonDeg(jdUTC);
+
+  // Year pillar: flips at 立春 (315 deg)
+  let sYear = y;
+  if (m === 1 || (m === 2 && lam < 315)) sYear = y - 1;
+  const yIdx = ((sYear - 4) % 60 + 60) % 60;
+  const yStem = yIdx % 10;
+
+  // Month branch from solar longitude: 315=寅(2), 345=卯(3), ..., 285=丑(1)
+  const sector = Math.floor(((lam - 315 + 360) % 360) / 30); // 0=寅..11=丑
+  const mBranch = (2 + sector) % 12;
+  const toraStem = ((yStem % 5) * 2 + 2) % 10; // 甲己->丙(2), 乙庚->戊(4), 丙辛->庚(6), 丁壬->壬(8), 戊癸->甲(0)
+  const mStem = (toraStem + sector) % 10;
+
+  // True solar time
+  const lonOff = (lonDeg - 135.0) * 4.0;
+  const eot = hasTime ? eotMinutes(y, m, d, hLocal + minLocal / 60 - 9) : 0;
+  const trueMinTotal = hLocal * 60 + minLocal + lonOff + eot;
+
+  let dY = y, dM = m, dD = d;
+  if (hasTime && trueMinTotal >= 1440) {
+    const nd = new Date(Date.UTC(y, m - 1, d + 1));
+    dY = nd.getUTCFullYear(); dM = nd.getUTCMonth() + 1; dD = nd.getUTCDate();
+  } else if (hasTime && trueMinTotal < 0) {
+    const nd = new Date(Date.UTC(y, m - 1, d - 1));
+    dY = nd.getUTCFullYear(); dM = nd.getUTCMonth() + 1; dD = nd.getUTCDate();
+  }
+  const dIdx = dayGZIdx(dY, dM, dD);
+  const dStem = dIdx % 10, dBranch = dIdx % 12;
+
+  let hStem = null, hBranch = null, tsStr = "";
+  if (hasTime) {
+    const normMin = ((trueMinTotal % 1440) + 1440) % 1440;
+    const hh = Math.floor(normMin / 60), mm = Math.floor(normMin % 60);
+    tsStr = `${String(hh).padStart(2,"0")}:${String(mm).padStart(2,"0")}`;
+    // 早子時/夜子時: 23:00-23:59 uses next day stem or same day? Classical standard here: simple 2h blocks
+    hBranch = Math.floor((normMin + 60) / 120) % 12;
+    const ziStem = (dStem % 5) * 2;
+    hStem = (ziStem + hBranch) % 10;
+  }
+
+  return { yStem, yBranch: yIdx % 12, mStem, mBranch, dStem, dBranch, hStem, hBranch, tsStr, lonOff, eot };
+}
+
+let lastCopyText = "";
+
+document.getElementById("calcBtn").addEventListener("click", () => {
+  const bd = document.getElementById("birthdate").value;
+  if (!bd) return;
+  const [y, m, d] = bd.split("-").map(Number);
+  const bt = document.getElementById("birthtime").value;
+  const lon = parseFloat(prefSel.value);
+  const p = calcPillars(y, m, d, bt, lon);
+
+  const el = ELEM_STYLE[Math.floor(p.dStem / 2)];
+  const info = STEM_INFO[p.dStem];
+
+  const sc = document.getElementById("stemCircle");
+  sc.style.background = el.bg;
+  sc.style.color = el.fg;
+  document.getElementById("stemKanji").textContent = STEMS[p.dStem];
+  document.getElementById("stemKana").textContent = STEM_KANA[p.dStem];
+  document.getElementById("stemTitle").textContent = info.title;
+  document.getElementById("stemSymbol").textContent = info.sym;
+
+  document.getElementById("pYear").textContent = STEMS[p.yStem] + BRANCHES[p.yBranch];
+  document.getElementById("pYearSub").textContent = tenGod(p.dStem, p.yStem);
+  document.getElementById("pMonth").textContent = STEMS[p.mStem] + BRANCHES[p.mBranch];
+  document.getElementById("pMonthSub").textContent = tenGod(p.dStem, p.mStem);
+  document.getElementById("pDay").textContent = STEMS[p.dStem] + BRANCHES[p.dBranch];
+  document.getElementById("pHour").textContent = p.hStem !== null ? STEMS[p.hStem] + BRANCHES[p.hBranch] : "不明";
+  document.getElementById("pHourSub").textContent = p.hStem !== null ? tenGod(p.dStem, p.hStem) : "-";
+
+  const sn = document.getElementById("solarNote");
+  if (bt) {
+    const sign = p.lonOff + p.eot >= 0 ? "+" : "";
+    sn.textContent = `真太陽時：${p.tsStr}（経度補正・均時差 ${sign}${Math.round(p.lonOff + p.eot)}分）`;
+  } else {
+    sn.textContent = "※出生時間が未入力のため時柱は表示していません（日干は正確に判定済み）。";
+  }
+
+  document.getElementById("stemDesc").textContent = info.desc;
+
+  // Today in JST
+  const now = new Date();
+  const jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  const ty = jst.getFullYear(), tm = jst.getMonth() + 1, td = jst.getDate();
+  const tIdx = dayGZIdx(ty, tm, td);
+  const tStem = tIdx % 10, tBranch = tIdx % 12;
+  const g1 = tenGod(p.dStem, tStem);
+  const g2 = tenGod(p.dStem, BRANCH_MAIN_STEM[tBranch]);
+  document.getElementById("todayTitle").textContent = `今日の運気（${tm}/${td}・${STEMS[tStem]}${BRANCHES[tBranch]}の日）`;
+  document.getElementById("todayGod").textContent = `${g1} × ${g2}`;
+  document.getElementById("todayTip").textContent = GOD_TIPS[g1] + " " + (g1 !== g2 ? GOD_TIPS[g2] : "");
+
+  document.getElementById("y2027Tip").textContent = info.y2027;
+
+  lastCopyText = `私の日干は「${STEMS[p.dStem]}（${STEM_KANA[p.dStem]}）」｜${info.title}でした！（今日 ${STEMS[tStem]}${BRANCHES[tBranch]}：${g1}×${g2}）`;
+  document.getElementById("toast").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  document.getElementById("result").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  if (!lastCopyText) return;
+  try {
+    await navigator.clipboard.writeText(lastCopyText);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = lastCopyText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    document.body.removeChild(ta);
+  }
+  document.getElementById("toast").style.display = "block";
+});
+</script>
+</body>
+</html>
