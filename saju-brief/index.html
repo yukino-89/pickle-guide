@@ -27,7 +27,7 @@
     color: var(--ink);
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;
-    padding: 0 0 64px;
+    padding: 0 0 120px;
   }
   .topbar {
     height: 6px;
@@ -104,7 +104,7 @@
     height: 48px;
     font-family: inherit;
     font-size: 15px;
-    line-height: 1.2;
+    line-height: 46px;
     padding: 0 14px;
     border: 1.5px solid var(--line);
     border-radius: 12px;
@@ -115,11 +115,32 @@
     -webkit-appearance: none;
     appearance: none;
     display: block;
+    text-align: left;
   }
   input[type="date"], input[type="time"] {
-    padding-right: 10px;
+    padding: 0 14px;
+    display: -webkit-flex;
+    display: flex;
+    -webkit-align-items: center;
+    align-items: center;
+    text-align: left;
+  }
+  input[type="date"]::-webkit-date-and-time-value,
+  input[type="time"]::-webkit-date-and-time-value {
+    text-align: left;
+    margin: 0;
+    line-height: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+  }
+  input[type="date"]::-webkit-datetime-edit,
+  input[type="time"]::-webkit-datetime-edit {
+    padding: 0;
+    line-height: 46px;
   }
   select {
+    line-height: 1.2;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235A6E86' d='M1 1.5L6 6.5L11 1.5' stroke='%235A6E86' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 14px center;
@@ -309,7 +330,7 @@
   <header>
     <div class="brand-pill">SAJU BRIEF｜無料ミニ診断</div>
     <h1>1秒でわかる<br>あなたの「日干（にっかん）」</h1>
-    <p>難しい漢字なしで、今日の運勢と2027年（丁未）のヒントまで。<br>生年月日を入れるだけで、すぐ読めます。</p>
+    <p>難しい漢字なしで、今日の運勢と<br>2027年（丁未）のヒントまで。<br>生年月日を入れるだけで、すぐ読めます。</p>
   </header>
 
   <section class="card">
@@ -319,7 +340,7 @@
     </div>
     <div class="row2">
       <div class="field">
-        <label for="birthtime">出生時間<span class="opt">任意</span></label>
+        <label for="birthtime">出生時間<span class="opt">任意・例 12:30</span></label>
         <input type="time" id="birthtime">
       </div>
       <div class="field">
@@ -328,7 +349,7 @@
       </div>
     </div>
     <button class="btn" id="calcBtn">無料で日干・運勢を見る</button>
-    <p class="privacy">🔒 入力した情報はブラウザ内だけで計算され、どこにも送信・保存されません。</p>
+    <p class="privacy">🔒 入力した情報はブラウザ内だけで計算され、<br>どこにも送信・保存されません。</p>
   </section>
 
   <section id="result">
