@@ -73,11 +73,13 @@
   }
   .field { margin-bottom: 14px; }
   .field label {
-    display: block;
+    display: flex;
+    align-items: center;
     font-size: 13px;
     font-weight: 700;
     margin-bottom: 6px;
     color: var(--ink);
+    white-space: nowrap;
   }
   .opt {
     font-size: 11px;
@@ -91,19 +93,37 @@
   .row2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 12px;
+    align-items: end;
+  }
+  @media (max-width: 520px) {
+    .row2 { grid-template-columns: 1fr; gap: 0; }
   }
   input, select {
     width: 100%;
+    height: 48px;
     font-family: inherit;
     font-size: 15px;
-    padding: 11px 12px;
+    line-height: 1.2;
+    padding: 0 14px;
     border: 1.5px solid var(--line);
     border-radius: 12px;
     background: #FAFBFD;
     color: var(--ink);
     outline: none;
     transition: border-color .15s;
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+  }
+  input[type="date"], input[type="time"] {
+    padding-right: 10px;
+  }
+  select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235A6E86' d='M1 1.5L6 6.5L11 1.5' stroke='%235A6E86' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
   }
   input:focus, select:focus {
     border-color: var(--accent);
@@ -176,7 +196,7 @@
     text-align: center;
   }
   .pillar .lbl { font-size: 11px; color: var(--sub); font-weight: 500; }
-  .pillar .gz { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; margin-top: 2px; }
+  .pillar .gz { font-size: 20px; font-weight: 700; letter-spacing: 0.04em; padding-left: 0.04em; margin-top: 2px; }
   .pillar .sub { font-size: 10.5px; color: var(--blue); margin-top: 2px; }
   .solar-note {
     font-size: 11.5px;
@@ -355,7 +375,7 @@
 
     <div class="card">
       <div class="shop-title">もっと深く知りたい方へ（BOOTH）</div>
-      <div class="shop-sub">あなたの出生時間・出生地（真太陽時）まで反映した、個別PDFレポートです。</div>
+      <div class="shop-sub">出生時間・出生地（真太陽時）まで反映した<br>個別PDFレポートです。</div>
 
       <a class="item-link" href="https://yukino-atelier.booth.pm/items/9527799" target="_blank" rel="noopener">
         <div>
@@ -383,7 +403,7 @@
   </section>
 
   <footer>
-    ※本ツールは参考・エンタメ用の簡易診断です。医療・法律・投資の判断にはご利用いただけません。<br>
+    ※本ツールは参考・エンタメ用の簡易診断です。<br>医療・法律・投資の判断にはご利用いただけません。<br>
     © SAJU BRIEF
   </footer>
 </div>
