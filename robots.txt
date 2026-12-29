@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /pickle-guide/lab/
+
+Sitemap: https://yukino-89.github.io/pickle-guide/sitemap.xml
