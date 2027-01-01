@@ -74,7 +74,7 @@
         {
           "@type": "Question",
           "name": "もっと詳しい個人レポートはありますか？",
-          "acceptedAnswer": { "@type": "Answer", "text": "はい。BOOTHのSAJU BRIEFショップで、2027年の月別リズムと2027年の金運・お金の流れの基本ポイントをまとめた30ページ版（¥980・通常24〜72時間以内）と、生涯の大運や仕事・お金の器（深掘り）・テーマ別解説まで収録した100ページ完全版（オープン特価 ¥2,980・通常2〜4日以内）を販売しています。どちらも生年月日・出生時間・出生地をもとにした個別PDFです。" }
+          "acceptedAnswer": { "@type": "Answer", "text": "はい。BOOTHのSAJU BRIEFショップで、2027年の月別リズムと2027年の金運・お金の流れの基本ポイントをまとめた30ページ版（¥980・通常24〜72時間以内）と、生涯の大運や仕事・お金の器（深掘り）・テーマ別解説まで収録した100ページ完全版（オープン特価 ¥2,980・通常2〜4日以内）を販売しています。どちらも生年月日・出生時間・出生地をもとにした個別PDFです。ほかに、生まれた日の日干（十干）別に金運・仕事・人間関係の攻略ポイントを16ページにまとめたミニブック（¥300・即時ダウンロード）や、日干10タイプ別の2027年のひとこと早見表の無料note記事もあります。" }
         },
         {
           "@type": "Question",
@@ -648,6 +648,47 @@
   @media (max-width: 360px) {
     .compare { grid-template-columns: 1fr; }
   }
+
+  /* ===== v4 additions: note無料記事 & BOOTH ¥300ミニブック入口 ===== */
+  .cta-btn-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #183456;
+    background: #FCE588;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+    letter-spacing: 0.02em;
+  }
+  .cta-btn-note { border-style: dashed; border-color: #A9C9E8; background: #F7FBFF; }
+  .cta-btn-note:hover { border-color: #2E73B8; background: #F3F9FF; }
+  .cta-btn-note .cta-btn-badge { background: #E2F5EA; color: #1E6B45; }
+  .cta-btn-entry { border-width: 2px; border-color: #2E73B8; background: #F0F7FE; }
+  .cta-btn-entry:hover { background: #E3F1FC; }
+  .cta-btn-entry .cta-btn-kicker { color: #2E73B8; }
+  .cta-price {
+    display: inline-block;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #2E73B8;
+    margin-left: 4px;
+    vertical-align: -2px;
+  }
+  .cta-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--sub);
+    letter-spacing: 0.04em;
+    text-align: center;
+    margin: 16px 0 10px;
+    white-space: nowrap;
+  }
+  .cta-divider::before, .cta-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 </style>
 </head>
 <body>
@@ -787,6 +828,20 @@
         <p>「2027年のどの月に動くか」「仕事・お金・恋愛の傾向」「10年ごとの大運」を、難しい漢字なしのやさしい日本語で、あなた専用にまとめます。</p>
       </div>
 
+      <a class="cta-btn cta-btn-note" href="https://note.com/saju_brief_jp/n/nbacbcbf4651d" target="_blank" rel="noopener">
+        <span class="cta-btn-badge">無料</span>
+        <span class="cta-btn-kicker">note（無料）｜日干10タイプ別</span>
+        <span class="cta-btn-main">2027年のひとこと＆動く月・整える月 早見表を読む</span>
+        <span class="cta-btn-sub">10タイプそれぞれの「2027年のひとこと」と、動く月・整える月を無料のnote記事でチェック｜登録不要</span>
+      </a>
+      <a class="cta-btn cta-btn-entry" href="https://yukino-atelier.booth.pm/items/9566861" target="_blank" rel="noopener">
+        <span class="cta-btn-badge">いちばん手軽な ¥300</span>
+        <span class="cta-btn-kicker">まずは16ページのミニブックから</span>
+        <span class="cta-btn-main">2027 丁未・十干別 金運＆開運ガイド（16p PDF）<span class="cta-price">¥300</span></span>
+        <span class="cta-btn-sub">金運・仕事・人間関係の攻略ポイントを日干別にぎゅっと16ページ｜即時ダウンロード・お手軽に試したい方に</span>
+      </a>
+
+      <div class="cta-divider">もっとじっくり読みたい方へ</div>
       <div class="compare" role="group" aria-label="30ページ版と100ページ完全版の比較">
         <div class="plan">
           <div class="plan-name">2027年（丁未）要点ガイド</div>
@@ -874,7 +929,7 @@
       </details>
       <details>
         <summary>もっと詳しい個人レポートはありますか？</summary>
-        <p>はい。BOOTHのSAJU BRIEFショップで、2027年の月別リズムと2027年の金運・お金の流れの基本ポイントをまとめた30ページ版（¥980・通常24〜72時間以内）と、生涯の大運や仕事・お金の器（深掘り）・テーマ別解説まで収録した100ページ完全版（オープン特価 ¥2,980・通常2〜4日以内）を販売しています。どちらも生年月日・出生時間・出生地をもとにした個別PDFです。</p>
+        <p>はい。BOOTHのSAJU BRIEFショップで、2027年の月別リズムと2027年の金運・お金の流れの基本ポイントをまとめた30ページ版（¥980・通常24〜72時間以内）と、生涯の大運や仕事・お金の器（深掘り）・テーマ別解説まで収録した100ページ完全版（オープン特価 ¥2,980・通常2〜4日以内）を販売しています。どちらも生年月日・出生時間・出生地をもとにした個別PDFです。ほかに、生まれた日の日干（十干）別に金運・仕事・人間関係の攻略ポイントを16ページにまとめたミニブック（¥300・即時ダウンロード）や、日干10タイプ別の2027年のひとこと早見表の無料note記事もあります。</p>
       </details>
       <details>
         <summary>診断結果は何かの判断に使えますか？</summary>
