@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0D1B2A">
+<title>1-Second K-Saju Day Master Calculator — 2027 Fire Goat (丁未) | K-Saju Notes</title>
+<meta name="description" content="Enter your birth date and get your Korean Saju Day Master (日干), your 2027 Fire Goat (丁未) one-word theme, your five-element balance, and the first of the 12 solar months of 2027 free. The other eleven are in the $4.99 Pocket Guide. Calculated 100% in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="K-Saju Notes">
+<meta property="og:title" content="1-Second K-Saju Day Master Calculator — 2027 Fire Goat (丁未)">
+<meta property="og:description" content="Your Day Master (日干), your 2027 Fire Goat one-word theme, and the first of the 12 solar months of 2027, free and instant in your browser. All 12 months are in the Pocket Guide.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230D1B2A' stroke='%23D4AF37' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23F0D98A' font-family='serif'%3E%E6%9C%AA%3C/text%3E%3C/svg%3E">
+<!--
+  K-Saju Notes · 1-Second Day Master Calculator
+  Single static file. No fonts, scripts, images, analytics or network requests.
+  Everything is calculated locally in the browser.
+-->
+<style>
+:root{
+  --navy:#0D1B2A; --navy-2:#12263C; --ivory:#F7F1E3; --ink:#F3E3B5;
+  --gold:#D4AF37; --gold-lt:#F0D98A; --muted:#9DB0C6; --soft:#DCD2B6;
+  --line:rgba(212,175,55,.38); --line-2:rgba(212,175,55,.20);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --han:"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic","SimSun",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  min-height:100vh; color:var(--ivory); font-family:var(--sans); line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(120% 55% at 50% -4%, #1D3E60 0%, rgba(29,62,96,0) 60%),
+    radial-gradient(90% 45% at 50% 104%, #152E49 0%, rgba(21,46,73,0) 62%),
+    #0A1622;
+}
+.stars{position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(243,227,181,.75) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, rgba(243,227,181,.55) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 55% 32%, rgba(240,217,138,.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 88% 62%, rgba(243,227,181,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 33% 76%, rgba(243,227,181,.45) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 66% 88%, rgba(240,217,138,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 6% 54%, rgba(243,227,181,.4) 50%, transparent 51%);
+  background-size:340px 340px;
+}
+.wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:26px 18px 64px;}
+
+/* ---------- masthead ---------- */
+.brand{display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+  font-size:10.5px; font-weight:600; letter-spacing:.22em; text-transform:uppercase; color:var(--gold);
+  padding-bottom:10px; border-bottom:1px solid var(--line-2);}
+.brand .h{color:var(--gold-lt); white-space:nowrap;}
+h1{font-family:var(--serif); font-weight:700; font-size:clamp(34px,9vw,54px); line-height:1.02;
+  letter-spacing:-.015em; margin:22px 0 0; color:var(--ivory);}
+h1 em{font-style:italic; color:var(--gold-lt);}
+.sub{margin:14px 0 0; font-size:15px; line-height:1.6; color:var(--soft); max-width:40em;}
+.sub b{color:var(--ivory); font-weight:600;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px;}
+.chip{font-size:10.5px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-lt);
+  border:1px solid var(--line); border-radius:999px; padding:4px 11px 3px; background:rgba(13,27,42,.45);}
+
+/* ---------- cards ---------- */
+.card{position:relative; margin-top:16px; padding:20px 18px 22px; border-radius:16px;
+  border:1px solid var(--line); background:linear-gradient(180deg, rgba(27,58,92,.60), rgba(14,31,49,.80));
+  box-shadow:0 24px 50px -34px rgba(0,0,0,.95);}
+.kicker{font-size:10px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--gold);}
+.kicker.lt{color:var(--gold-lt);}
+.card h2{font-family:var(--serif); font-size:22px; font-weight:700; letter-spacing:-.005em; color:var(--ivory); margin-top:4px;}
+.card h2 em{font-style:italic; color:var(--gold-lt);}
+.card .lead{margin-top:6px; font-size:13.5px; line-height:1.55; color:var(--soft);}
+
+/* ---------- form ---------- */
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px 14px; margin-top:16px;}
+.grid2 .full{grid-column:1 / -1;}
+@media (max-width:519px){ .grid2{grid-template-columns:1fr;} }
+.field label.lbl{display:block; font-size:10.5px; font-weight:600; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--gold); margin-bottom:7px;}
+.field .opt{color:var(--muted); letter-spacing:.06em; font-weight:500; text-transform:none; font-size:11px;}
+input[type=number],input[type=text],select{
+  width:100%; height:48px; padding:0 12px; border-radius:10px; font-size:16px; font-family:inherit;
+  color:var(--ivory); background:rgba(7,13,22,.62); border:1px solid rgba(212,175,55,.34);
+  color-scheme:dark; outline:none; appearance:none; -webkit-appearance:none;}
+select{background-image:linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position:calc(100% - 18px) 21px, calc(100% - 13px) 21px; background-size:5px 5px, 5px 5px; background-repeat:no-repeat; padding-right:34px;}
+input:focus,select:focus{border-color:var(--gold-lt); box-shadow:0 0 0 3px rgba(212,175,55,.16);}
+input::placeholder{color:var(--muted); opacity:1;}
+input[type=number]{-moz-appearance:textfield;}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+input:disabled,select:disabled{opacity:.38;}
+select option{background:#0d1b2a; color:var(--ivory);}
+select.is-empty{color:var(--muted);}
+/* ---------- 100% English date / time pickers (never OS-locale) ---------- */
+.dt-row{display:grid; gap:6px; align-items:stretch;}
+.dt-row.date-row{grid-template-columns:minmax(0,1.6fr) minmax(0,.95fr) minmax(0,.9fr);}
+.dt-row.time-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);}
+.dt-row select{padding-left:10px; padding-right:24px; background-position:calc(100% - 14px) 21px, calc(100% - 9px) 21px;}
+.dt-row input{padding-left:10px; padding-right:8px;}
+@media (max-width:359px){ .dt-row select,.dt-row input{font-size:15px;} }
+#f-custom-wrap{margin-top:10px; padding:12px 12px 14px; border-radius:12px; border:1px dashed var(--line); background:rgba(8,17,28,.42);}
+#f-custom-wrap[hidden]{display:none;}
+.custom-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 10px;}
+@media (max-width:519px){ .custom-grid{grid-template-columns:1fr;} }
+.bdata{margin-top:8px; font-size:12.5px; line-height:1.5; color:var(--soft); overflow-wrap:anywhere;}
+#r-trace{overflow-wrap:anywhere;}
+.bdata b{color:var(--gold-lt); font-weight:600;}
+.check{display:flex; align-items:flex-start; gap:10px; font-size:13.5px; line-height:1.45; color:var(--soft); cursor:pointer;}
+.check input{flex:none; width:18px; height:18px; margin-top:1px; accent-color:var(--gold);}
+.check b{color:var(--ivory); font-weight:600;}
+.hint{font-size:11.5px; line-height:1.45; color:var(--muted); margin-top:5px;}
+.btn{display:block; width:100%; margin-top:18px; padding:16px 18px 15px; border-radius:12px; border:1px solid #F6E5AD;
+  font-family:var(--sans); font-size:15px; font-weight:700; letter-spacing:.04em; color:#0D1B2A; cursor:pointer;
+  background:linear-gradient(180deg,#F6E3A6 0%,#DDBB4C 55%,#C9A233 100%);
+  box-shadow:0 14px 30px -16px rgba(212,175,55,.75); transition:transform .15s ease, filter .15s ease;}
+.btn:hover{filter:brightness(1.06);}
+.btn:active{transform:translateY(1px);}
+.err{margin-top:12px; font-size:13px; color:#FFB4A2; min-height:0;}
+
+/* ---------- result: four pillars ---------- */
+#result{margin-top:8px;}
+.pillars{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:14px;}
+.pillar{position:relative; min-width:0; text-align:center; padding:12px 2px 12px; border-radius:12px;
+  border:1px solid var(--line-2); background:rgba(8,17,28,.5);}
+.pillar.day{border-color:rgba(212,175,55,.75); background:linear-gradient(180deg, rgba(212,175,55,.16), rgba(8,17,28,.5));}
+.pillar .pl{font-size:clamp(7.5px,2.45vw,9px); font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); white-space:nowrap;}
+.pillar.day .pl{color:var(--gold-lt);}
+.pillar .han{display:block; font-family:var(--han); font-size:clamp(34px,9.5vw,46px); line-height:1.08; color:var(--gold-lt); margin:4px 0 0;}
+.pillar .han.br{color:var(--ivory); font-size:clamp(28px,7.6vw,38px); margin-top:2px;}
+.pillar .py{font-size:10.5px; color:var(--muted); letter-spacing:.02em;}
+.pillar .el{display:inline-block; margin-top:6px; font-size:9.5px; font-weight:600; letter-spacing:.1em; text-transform:uppercase;
+  padding:2px 7px 1px; border-radius:999px; border:1px solid currentColor; opacity:.95;}
+.el-Wood{color:#8BC49A;} .el-Fire{color:#E58B74;} .el-Earth{color:#D8B26A;} .el-Metal{color:#CBD3DE;} .el-Water{color:#7FB0DA;}
+.pillar .an{display:block; margin-top:4px; font-size:10px; color:var(--soft);}
+.pillar .el-small{font-size:8px; letter-spacing:.04em; padding:2px 5px 1px; opacity:.55; color:var(--muted);}
+.pillar .none{display:flex; align-items:center; justify-content:center; height:96px; font-family:var(--serif); font-size:30px; color:var(--muted);}
+.caption{margin-top:12px; font-size:11.5px; line-height:1.5; color:var(--muted);}
+
+/* ---------- day master hero ---------- */
+.dm{display:flex; align-items:center; gap:18px; margin-top:14px;}
+.seal{flex:none; width:98px; height:98px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  border:1.5px solid var(--gold); background:radial-gradient(circle at 50% 32%, rgba(212,175,55,.24), rgba(13,27,42,.2) 70%);
+  box-shadow:inset 0 0 0 5px rgba(13,27,42,.85), inset 0 0 0 6px rgba(212,175,55,.35);}
+.seal .han{font-family:var(--han); font-size:50px; color:var(--gold-lt); line-height:1;}
+.seal-name{font-family:var(--serif); font-size:clamp(24px,6.4vw,32px); font-weight:700; line-height:1.08; color:var(--ivory);}
+.seal-name em{font-style:italic; color:var(--gold-lt);}
+.seal-sub{margin-top:6px; font-size:13px; color:var(--soft); line-height:1.45;}
+.tag{display:inline-block; font-size:10px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-lt);
+  border:1px solid var(--line); border-radius:4px; padding:2px 7px 1px; margin-right:6px;}
+
+/* ---------- 2027 theme ---------- */
+.theme-word{font-family:var(--serif); font-weight:700; font-size:clamp(50px,15vw,80px); line-height:.98; letter-spacing:.02em;
+  margin-top:8px; color:var(--gold-lt);
+  background:linear-gradient(180deg,#FBF0C8 0%,#E9CE7C 52%,#C9A233 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;}
+.pairs{display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;}
+.pair{display:flex; align-items:baseline; gap:6px; padding:6px 10px 5px; border-radius:9px; border:1px solid var(--line-2); background:rgba(8,17,28,.45); font-size:12.5px;}
+.pair b{font-family:var(--han); font-size:15px; color:var(--gold-lt); font-weight:400;}
+.pair span{color:var(--soft);}
+.pair i{font-style:normal; color:var(--muted); font-size:11.5px;}
+.theme-line{margin-top:12px; font-size:14.5px; line-height:1.6; color:var(--ivory);}
+.watch{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line-2); font-size:12.5px; line-height:1.55; color:var(--soft);}
+.watch b{display:inline-block; font-size:9.5px; letter-spacing:.2em; color:#E58B74; margin-right:8px; font-weight:700;}
+
+/* ---------- elements ---------- */
+.bars{margin-top:12px; display:grid; gap:8px;}
+.bar{display:grid; grid-template-columns:56px 1fr 26px; align-items:center; gap:10px; font-size:11.5px;}
+.bar .nm{font-weight:600; letter-spacing:.1em; text-transform:uppercase; font-size:10px;}
+.bar .track{display:block; height:8px; border-radius:99px; background:rgba(255,255,255,.07); overflow:hidden;}
+.bar .fill{display:block; height:100%; border-radius:99px; min-width:3px;}
+.bar .ct{text-align:right; color:var(--soft); font-variant-numeric:tabular-nums;}
+
+/* ---------- key dates ---------- */
+.keys{display:grid; gap:8px; margin-top:12px;}
+.key{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:baseline; padding:10px 12px; border-radius:11px;
+  border:1px solid var(--line-2); background:rgba(8,17,28,.42);}
+@media (max-width:519px){ .key{grid-template-columns:1fr; gap:3px;} .key .d{font-size:15.5px;} }
+.key .d{font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold-lt); white-space:nowrap;}
+.key .t{font-size:12.5px; color:var(--soft); line-height:1.45;}
+.key .t b{color:var(--ivory); font-weight:600;}
+
+/* ---------- months ---------- */
+.months{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:12px;}
+@media (min-width:560px){ .months{grid-template-columns:repeat(4,1fr);} }
+.mo{position:relative; padding:9px 8px 10px; border-radius:10px; border:1px solid var(--line-2); background:rgba(8,17,28,.42);}
+.mo.hot{border-color:rgba(212,175,55,.8); background:linear-gradient(180deg, rgba(212,175,55,.16), rgba(8,17,28,.42));}
+.mo .p{font-family:var(--han); font-size:19px; color:var(--gold-lt); line-height:1.15;}
+.mo .g{font-size:10.5px; color:var(--soft); margin-top:2px; line-height:1.3;}
+.mo .a{font-size:9.5px; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; margin-top:2px;}
+.mo .dt{font-size:10px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums;}
+.mo .flag{position:absolute; top:7px; right:8px; font-size:8px; letter-spacing:.12em; font-weight:700; color:#0D1B2A;
+  background:var(--gold-lt); border-radius:3px; padding:1px 4px;}
+.mo .py{font-size:9.5px; color:var(--muted); letter-spacing:.04em; margin-top:1px;}
+.mo.free{border-color:rgba(212,175,55,.85); background:linear-gradient(180deg, rgba(212,175,55,.15), rgba(8,17,28,.42));}
+.mo .flag.free{background:#8BC49A;}
+.mo.locked .rd{filter:blur(4px); opacity:.6; user-select:none; -webkit-user-select:none; pointer-events:none;}
+.mo.locked .lock{position:absolute; top:6px; right:6px; width:15px; height:15px; color:var(--gold-lt); opacity:.85;}
+.mo.locked .dt{padding-right:18px;}
+.free-note{margin-top:12px; padding:12px 13px; border-radius:11px; border:1px solid rgba(212,175,55,.45); background:rgba(8,17,28,.5);}
+.free-note .fn-h{font-family:var(--serif); font-weight:700; font-size:15px; color:var(--gold-lt);}
+.free-note p{margin-top:5px; font-size:12.5px; line-height:1.6; color:var(--soft);}
+.calc-cta{margin-top:12px; padding:14px 13px 12px; border-radius:12px; border:1px solid rgba(212,175,55,.7); background:linear-gradient(180deg, rgba(212,175,55,.14), rgba(8,17,28,.6)); text-align:center;}
+.calc-cta a.cbtn{display:block; padding:13px 14px; border-radius:11px; background:var(--gold-lt); color:#0D1B2A; text-decoration:none; font-weight:700; font-size:15px; line-height:1.3;}
+.calc-cta a.cbtn span{display:block;}
+.calc-cta a.cbtn .cp{font-family:var(--serif); font-size:20px; margin-top:3px;}
+.calc-cta .cfine{margin-top:9px; font-size:11.5px; line-height:1.5; color:var(--muted);}
+
+/* ---------- share ---------- */
+.share-box{margin-top:12px; padding:12px 13px; border-radius:11px; border:1px solid var(--line-2); background:rgba(8,17,28,.55);
+  font-size:13px; line-height:1.55; color:var(--ivory); white-space:pre-wrap; word-break:break-word; font-family:var(--sans);}
+.copy-row{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap;}
+.btn-ghost{flex:1 1 190px; padding:13px 14px; border-radius:11px; border:1px solid var(--gold); background:rgba(212,175,55,.08);
+  color:var(--gold-lt); font-family:var(--sans); font-size:13.5px; font-weight:600; letter-spacing:.03em; cursor:pointer;}
+.btn-ghost:active{transform:translateY(1px);}
+.btn-ghost.done{background:rgba(139,196,154,.18); border-color:#8BC49A; color:#BFE3C8;}
+
+/* ---------- CTA ---------- */
+.cta{margin-top:16px; padding:20px 18px 20px; border-radius:16px; border:1px solid rgba(212,175,55,.6);
+  background:linear-gradient(180deg, rgba(42,42,34,.55), rgba(17,30,46,.9));}
+.offers{display:grid; gap:10px; margin-top:14px;}
+.offer{display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; text-decoration:none; color:inherit;
+  padding:14px 14px; border-radius:12px; border:1px solid var(--line-2); background:rgba(8,17,28,.5); transition:border-color .15s ease, transform .15s ease;}
+@media (max-width:519px){
+  .offer{grid-template-columns:1fr; gap:10px;}
+  .offer .ob{display:flex; align-items:center; flex-wrap:wrap; gap:4px 12px; text-align:left; white-space:normal;}
+  .offer .launch{margin-top:0;}
+  .offer .go{margin-top:0;}
+}
+.offer:hover{border-color:var(--gold); transform:translateY(-1px);}
+.offer.primary{border-color:rgba(212,175,55,.85); background:linear-gradient(180deg, rgba(212,175,55,.16), rgba(8,17,28,.55));}
+.offer .on{font-size:14.5px; font-weight:700; color:var(--ivory); line-height:1.3;}
+.offer .od{font-size:12px; color:var(--soft); line-height:1.45; margin-top:3px;}
+.offer .ob{text-align:right; white-space:nowrap;}
+.offer .pr{display:block; font-family:var(--serif); font-size:22px; font-weight:700; color:var(--gold-lt); line-height:1.1;}
+.offer .pr s{font-size:12px; color:var(--muted); margin-right:5px; font-family:var(--sans); font-weight:400;}
+.offer .launch{display:block; font-size:10px; color:var(--soft); margin-top:2px;}
+.offer .go{display:inline-block; margin-top:6px; font-size:11.5px; font-weight:700; letter-spacing:.08em; color:#0D1B2A; background:var(--gold-lt); border-radius:6px; padding:4px 8px 3px;}
+.fine{margin-top:12px; font-size:11px; line-height:1.5; color:var(--muted);}
+
+/* ---------- notes / footer ---------- */
+details.notes{margin-top:16px; border-radius:14px; border:1px solid var(--line-2); background:rgba(10,22,35,.55); padding:0 16px;}
+details.notes summary{cursor:pointer; list-style:none; padding:15px 0; font-size:13px; font-weight:600; color:var(--gold-lt); letter-spacing:.02em;}
+details.notes summary::-webkit-details-marker{display:none;}
+details.notes summary::after{content:"+"; float:right; color:var(--gold); font-size:17px; line-height:1;}
+details.notes[open] summary::after{content:"–";}
+details.notes .nb{padding:0 0 16px; font-size:12.5px; line-height:1.6; color:var(--soft);}
+details.notes .nb p + p{margin-top:8px;}
+details.notes .nb b{color:var(--ivory);}
+footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line-2); font-size:11px; line-height:1.65; color:var(--muted);}
+footer b{color:var(--soft); font-weight:600;}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+@media (max-width:359px){
+  .wrap{padding-left:12px; padding-right:12px;}
+  .card, .cta{padding-left:14px; padding-right:14px;}
+  .seal{width:82px; height:82px;}
+  .seal .han{font-size:42px;}
+  .dm{gap:14px;}
+}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="wrap">
+
+  <header class="mast">
+    <div class="brand"><span>K-Saju Notes</span><span class="h">@k.saju.notes</span></div>
+    <h1>Your <em>Day Master</em>,<br>in one second.</h1>
+    <p class="sub">Enter your birth date. Get the <b>heavenly stem of your birth day</b> (日干), your <b>2027 Fire Goat (丁未)</b> one-word theme, a five-element gauge, and the first of the 12 solar months of 2027. Free, instant, and <b>calculated 100% in your browser</b>. The other eleven months are in the Pocket Guide.</p>
+    <div class="chips">
+      <span class="chip">Four Pillars</span><span class="chip">True solar time</span><span class="chip">Ipchun · Feb 4, 2027</span><span class="chip">No sign-up</span>
+    </div>
+  </header>
+
+  <!-- ================= FORM ================= -->
+  <section class="card" id="calc" aria-labelledby="form-title">
+    <div class="kicker">01 · Your birth data</div>
+    <h2 id="form-title">Three fields. <em>One second.</em></h2>
+    <form id="form" novalidate autocomplete="off">
+      <div class="grid2">
+        <div class="field">
+          <label class="lbl" id="lbl-date">Birth date <span class="opt">(Gregorian, 1900–2030)</span></label>
+          <div class="dt-row date-row" role="group" aria-labelledby="lbl-date">
+            <select id="f-month" aria-label="Birth month" autocomplete="bday-month">
+              <option value="">Month</option>
+              <option value="01">January</option>
+              <option value="02">February</option>
+              <option value="03">March</option>
+              <option value="04">April</option>
+              <option value="05">May</option>
+              <option value="06">June</option>
+              <option value="07">July</option>
+              <option value="08">August</option>
+              <option value="09">September</option>
+              <option value="10">October</option>
+              <option value="11">November</option>
+              <option value="12">December</option>
+            </select>
+            <select id="f-day" aria-label="Birth day" autocomplete="bday-day">
+              <option value="">Day</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+              <option value="21">21</option>
+              <option value="22">22</option>
+              <option value="23">23</option>
+              <option value="24">24</option>
+              <option value="25">25</option>
+              <option value="26">26</option>
+              <option value="27">27</option>
+              <option value="28">28</option>
+              <option value="29">29</option>
+              <option value="30">30</option>
+              <option value="31">31</option>
+            </select>
+            <input id="f-year" type="number" inputmode="numeric" min="1900" max="2030" step="1" placeholder="YYYY" aria-label="Birth year (1900–2030)" autocomplete="bday-year">
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" id="lbl-time">Birth time <span class="opt">(optional)</span></label>
+          <div class="dt-row time-row" role="group" aria-labelledby="lbl-time">
+            <select id="f-hour" aria-label="Birth hour (1–12)">
+              <option value="">—</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+            </select>
+            <select id="f-minute" aria-label="Birth minute (00–59)">
+              <option value="">—</option>
+              <option value="00">00</option>
+              <option value="01">01</option>
+              <option value="02">02</option>
+              <option value="03">03</option>
+              <option value="04">04</option>
+              <option value="05">05</option>
+              <option value="06">06</option>
+              <option value="07">07</option>
+              <option value="08">08</option>
+              <option value="09">09</option>
+              <option value="10">10</option>
+              <option value="11">11</option>
+              <option value="12">12</option>
+              <option value="13">13</option>
+              <option value="14">14</option>
+              <option value="15">15</option>
+              <option value="16">16</option>
+              <option value="17">17</option>
+              <option value="18">18</option>
+              <option value="19">19</option>
+              <option value="20">20</option>
+              <option value="21">21</option>
+              <option value="22">22</option>
+              <option value="23">23</option>
+              <option value="24">24</option>
+              <option value="25">25</option>
+              <option value="26">26</option>
+              <option value="27">27</option>
+              <option value="28">28</option>
+              <option value="29">29</option>
+              <option value="30">30</option>
+              <option value="31">31</option>
+              <option value="32">32</option>
+              <option value="33">33</option>
+              <option value="34">34</option>
+              <option value="35">35</option>
+              <option value="36">36</option>
+              <option value="37">37</option>
+              <option value="38">38</option>
+              <option value="39">39</option>
+              <option value="40">40</option>
+              <option value="41">41</option>
+              <option value="42">42</option>
+              <option value="43">43</option>
+              <option value="44">44</option>
+              <option value="45">45</option>
+              <option value="46">46</option>
+              <option value="47">47</option>
+              <option value="48">48</option>
+              <option value="49">49</option>
+              <option value="50">50</option>
+              <option value="51">51</option>
+              <option value="52">52</option>
+              <option value="53">53</option>
+              <option value="54">54</option>
+              <option value="55">55</option>
+              <option value="56">56</option>
+              <option value="57">57</option>
+              <option value="58">58</option>
+              <option value="59">59</option>
+            </select>
+            <select id="f-ampm" aria-label="AM or PM">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+          <label class="check" style="margin-top:8px"><input id="f-unknown" type="checkbox"><span>I don't know my birth time — <b>Day Master still works</b> (hour pillar is left out)</span></label>
+        </div>
+        <div class="field full">
+          <label class="lbl" for="f-zone">Birthplace / time zone</label>
+          <select id="f-zone">
+            <optgroup label="Korea &amp; East Asia">
+              <option value="seoul" data-off="540" data-lon="127.0">Korea — Seoul (KST, UTC+9)</option>
+              <option value="jeju" data-off="540" data-lon="126.5">Korea — Jeju (KST, UTC+9)</option>
+              <option value="tokyo" data-off="540" data-lon="139.7">Japan — Tokyo (JST, UTC+9)</option>
+              <option value="shanghai" data-off="480" data-lon="121.5">China — Shanghai (CST, UTC+8)</option>
+              <option value="beijing" data-off="480" data-lon="116.4">China — Beijing (CST, UTC+8)</option>
+              <option value="taipei" data-off="480" data-lon="121.5">Taiwan — Taipei (CST, UTC+8)</option>
+              <option value="hongkong" data-off="480" data-lon="114.2">Hong Kong (HKT, UTC+8)</option>
+              <option value="singapore" data-off="480" data-lon="103.8">Singapore (SGT, UTC+8)</option>
+              <option value="delhi" data-off="330" data-lon="77.2">India — Delhi (IST, UTC+5:30)</option>
+            </optgroup>
+            <optgroup label="United States — All Time Zones">
+              <option value="newyork" data-off="-300" data-lon="-74.00">Eastern — New York (EST/EDT, UTC−5)</option>
+              <option value="boston" data-off="-300" data-lon="-71.06">Eastern — Boston (EST/EDT, UTC−5)</option>
+              <option value="washingtondc" data-off="-300" data-lon="-77.04">Eastern — Washington, D.C. (EST/EDT, UTC−5)</option>
+              <option value="philadelphia" data-off="-300" data-lon="-75.17">Eastern — Philadelphia (EST/EDT, UTC−5)</option>
+              <option value="atlanta" data-off="-300" data-lon="-84.39">Eastern — Atlanta (EST/EDT, UTC−5)</option>
+              <option value="miami" data-off="-300" data-lon="-80.19">Eastern — Miami (EST/EDT, UTC−5)</option>
+              <option value="charlotte" data-off="-300" data-lon="-80.84">Eastern — Charlotte (EST/EDT, UTC−5)</option>
+              <option value="detroit" data-off="-300" data-lon="-83.05">Eastern — Detroit (EST/EDT, UTC−5)</option>
+              <option value="chicago" data-off="-360" data-lon="-87.63">Central — Chicago (CST/CDT, UTC−6)</option>
+              <option value="dallas" data-off="-360" data-lon="-96.80">Central — Dallas (CST/CDT, UTC−6)</option>
+              <option value="houston" data-off="-360" data-lon="-95.37">Central — Houston (CST/CDT, UTC−6)</option>
+              <option value="austin" data-off="-360" data-lon="-97.74">Central — Austin (CST/CDT, UTC−6)</option>
+              <option value="minneapolis" data-off="-360" data-lon="-93.27">Central — Minneapolis (CST/CDT, UTC−6)</option>
+              <option value="neworleans" data-off="-360" data-lon="-90.07">Central — New Orleans (CST/CDT, UTC−6)</option>
+              <option value="denver" data-off="-420" data-lon="-104.99">Mountain — Denver (MST/MDT, UTC−7)</option>
+              <option value="saltlakecity" data-off="-420" data-lon="-111.89">Mountain — Salt Lake City (MST/MDT, UTC−7)</option>
+              <option value="albuquerque" data-off="-420" data-lon="-106.65">Mountain — Albuquerque (MST/MDT, UTC−7)</option>
+              <option value="phoenix" data-off="-420" data-lon="-112.07" data-nodst="1">Arizona — Phoenix (MST, no DST, UTC−7)</option>
+              <option value="losangeles" data-off="-480" data-lon="-118.24">Pacific — Los Angeles (PST/PDT, UTC−8)</option>
+              <option value="sanfrancisco" data-off="-480" data-lon="-122.42">Pacific — San Francisco (PST/PDT, UTC−8)</option>
+              <option value="seattle" data-off="-480" data-lon="-122.33">Pacific — Seattle (PST/PDT, UTC−8)</option>
+              <option value="sandiego" data-off="-480" data-lon="-117.16">Pacific — San Diego (PST/PDT, UTC−8)</option>
+              <option value="portland" data-off="-480" data-lon="-122.68">Pacific — Portland (PST/PDT, UTC−8)</option>
+              <option value="lasvegas" data-off="-480" data-lon="-115.14">Pacific — Las Vegas (PST/PDT, UTC−8)</option>
+              <option value="anchorage" data-off="-540" data-lon="-149.90">Alaska — Anchorage (AKST/AKDT, UTC−9)</option>
+              <option value="honolulu" data-off="-600" data-lon="-157.86" data-nodst="1">Hawaii — Honolulu (HST, no DST, UTC−10)</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="toronto" data-off="-300" data-lon="-79.38">Canada — Toronto (EST/EDT, UTC−5)</option>
+              <option value="vancouver" data-off="-480" data-lon="-123.12">Canada — Vancouver (PST/PDT, UTC−8)</option>
+              <option value="london" data-off="0" data-lon="-0.13">UK — London (GMT/BST, UTC+0)</option>
+              <option value="sydney" data-off="600" data-lon="151.2">Australia — Sydney (AEST/AEDT, UTC+10)</option>
+              <option value="utc" data-off="0" data-lon="0">UTC</option>
+              <option value="custom">Other / My city isn't listed (custom UTC offset)</option>
+            </optgroup>
+          </select>
+          <div id="f-custom-wrap" hidden>
+            <div class="custom-grid">
+              <div>
+                <label class="lbl" for="f-utc-offset">Custom UTC offset</label>
+                <select id="f-utc-offset">
+                <option value="-720">UTC-12:00</option>
+                <option value="-690">UTC-11:30</option>
+                <option value="-660">UTC-11:00</option>
+                <option value="-630">UTC-10:30</option>
+                <option value="-600">UTC-10:00</option>
+                <option value="-570">UTC-09:30</option>
+                <option value="-540">UTC-09:00</option>
+                <option value="-510">UTC-08:30</option>
+                <option value="-480">UTC-08:00</option>
+                <option value="-450">UTC-07:30</option>
+                <option value="-420">UTC-07:00</option>
+                <option value="-390">UTC-06:30</option>
+                <option value="-360">UTC-06:00</option>
+                <option value="-330">UTC-05:30</option>
+                <option value="-300">UTC-05:00</option>
+                <option value="-270">UTC-04:30</option>
+                <option value="-240">UTC-04:00</option>
+                <option value="-210">UTC-03:30</option>
+                <option value="-180">UTC-03:00</option>
+                <option value="-150">UTC-02:30</option>
+                <option value="-120">UTC-02:00</option>
+                <option value="-90">UTC-01:30</option>
+                <option value="-60">UTC-01:00</option>
+                <option value="-30">UTC-00:30</option>
+                <option value="0" selected>UTC+00:00</option>
+                <option value="30">UTC+00:30</option>
+                <option value="60">UTC+01:00</option>
+                <option value="90">UTC+01:30</option>
+                <option value="120">UTC+02:00</option>
+                <option value="150">UTC+02:30</option>
+                <option value="180">UTC+03:00</option>
+                <option value="210">UTC+03:30</option>
+                <option value="240">UTC+04:00</option>
+                <option value="270">UTC+04:30</option>
+                <option value="300">UTC+05:00</option>
+                <option value="330">UTC+05:30</option>
+                <option value="360">UTC+06:00</option>
+                <option value="390">UTC+06:30</option>
+                <option value="420">UTC+07:00</option>
+                <option value="450">UTC+07:30</option>
+                <option value="480">UTC+08:00</option>
+                <option value="510">UTC+08:30</option>
+                <option value="540">UTC+09:00</option>
+                <option value="570">UTC+09:30</option>
+                <option value="600">UTC+10:00</option>
+                <option value="630">UTC+10:30</option>
+                <option value="660">UTC+11:00</option>
+                <option value="690">UTC+11:30</option>
+                <option value="720">UTC+12:00</option>
+                <option value="750">UTC+12:30</option>
+                <option value="780">UTC+13:00</option>
+                <option value="810">UTC+13:30</option>
+                <option value="840">UTC+14:00</option>
+                </select>
+              </div>
+              <div>
+                <label class="lbl" for="f-custom-place">City / place name <span class="opt">(optional)</span></label>
+                <input id="f-custom-place" type="text" placeholder="e.g., Berlin, Germany" maxlength="60" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="f-lon">Longitude <span class="opt">(°E, negative = west)</span></label>
+          <input id="f-lon" type="number" step="0.01" min="-180" max="180" value="127.0" inputmode="decimal">
+          <p class="hint" id="lon-tip">Not sure of your longitude? Leaving it at your time zone's standard meridian (offset × 15°) works well — or right-click your city on Google Maps.</p>
+        </div>
+        <div class="field full">
+          <label class="check"><input id="f-tst" type="checkbox" checked><span><b>True solar time correction</b> — longitude shift + equation of time for the hour pillar (and the day boundary). Uncheck to use the wall clock as typed.</span></label>
+          <label class="check" style="margin-top:10px"><input id="f-dst" type="checkbox"><span><b>Daylight saving time was in effect (+1 h)</b> — tick only if clocks were on summer time on your birth date (most of the US: Mar–Nov · UK: late Mar–late Oct · Australia: Oct–Apr · Korea has no DST since 1988). Arizona &amp; Hawaii never observe DST — choosing Phoenix or Honolulu switches this off.</span></label>
+          <p class="hint" id="dst-note" hidden></p>
+        </div>
+      </div>
+      <button class="btn" type="submit">Reveal my Day Master →</button>
+      <div class="err" id="err" role="alert"></div>
+      <p class="hint">Nothing is sent anywhere. No account, no cookies, no tracking — the calculation runs on this page.</p>
+    </form>
+  </section>
+
+  <!-- ================= RESULT ================= -->
+  <section id="result" hidden aria-live="polite">
+
+    <div class="card">
+      <div class="kicker">02 · Your four pillars</div>
+      <h2 id="r-title">The chart of <em id="r-when"></em></h2>
+      <p class="bdata" id="r-bdata"><b>Birth data</b><span id="r-bdata-v"></span></p>
+      <div class="pillars" id="pillars"></div>
+      <p class="caption" id="r-trace"></p>
+    </div>
+
+    <div class="card" id="card-dm">
+      <div class="kicker">03 · Your day master</div>
+      <div class="dm">
+        <div class="seal"><span class="han" id="dm-han"></span></div>
+        <div>
+          <div class="seal-name" id="dm-name"></div>
+          <div class="seal-sub" id="dm-sub"></div>
+        </div>
+      </div>
+      <p class="caption" id="dm-note"></p>
+    </div>
+
+    <div class="card" id="card-theme">
+      <div class="kicker lt">04 · 2027 Fire Goat (丁未) · your one word</div>
+      <div class="theme-word" id="th-word"></div>
+      <div class="pairs" id="th-pairs"></div>
+      <p class="theme-line" id="th-line"></p>
+      <p class="watch"><b>WATCH</b><span id="th-watch"></span></p>
+    </div>
+
+    <div class="card">
+      <div class="kicker">05 · Five elements</div>
+      <h2>Where your chart <em>sits</em></h2>
+      <div class="bars" id="el-bars"></div>
+      <p class="caption" id="el-cap"></p>
+    </div>
+
+    <div class="card">
+      <div class="kicker">06 · 2027 key dates</div>
+      <h2>When the <em>Fire Goat</em> actually starts</h2>
+      <div class="keys" id="key-dates"></div>
+    </div>
+
+    <div class="card">
+      <div class="kicker">07 · Your 2027, month by month</div>
+      <h2>Twelve solar months, <em>at a glance</em></h2>
+      <p class="lead">Each solar month opens at a jie (節). Its stem and its branch's main qi each get a ten god (十神) from your Day Master — the same key as your year theme.</p>
+      <div class="months" id="months"></div>
+      <div class="free-note" id="free-note">
+        <div class="fn-h">Free preview · Im-In (Feb 4 – Mar 6, 2027)</div>
+        <p>The first solar month of 2027. Ipchun passes on Feb 4 at 10:46 a.m. KST and the year pillar turns to Fire Goat, so this is where 壬寅 Im-In, Water over Wood, opens the year. The other eleven months are locked above, and all 12 are spelled out in the Pocket Guide.</p>
+      </div>
+      <div class="calc-cta" id="calc-cta">
+        <a class="cbtn" href="https://leesaheart.gumroad.com/l/acuoyd?utm_source=calculator" target="_blank" rel="noopener">
+          <span>Get all 12 months in the 2027 Fire Goat Pocket Guide</span>
+          <span class="cp">$4.99 · instant PDF</span>
+        </a>
+        <p class="cfine">No sign-up. Calculated in your browser; birth date never stored.</p>
+      </div>
+      <p class="caption">Times are KST (UTC+9); outside Korea the date of a boundary may differ by a day. <b>丁未</b> (Jul 7 – Aug 8) repeats your year pillar — six weeks when the 2027 theme comes twice.</p>
+    </div>
+
+    <div class="card">
+      <div class="kicker">08 · Share your result</div>
+      <h2>Your <em>shareable</em> summary</h2>
+      <div class="share-box" id="share-text"></div>
+      <div class="copy-row">
+        <button class="btn-ghost" id="copy-btn" type="button">Copy summary for Threads / Reddit →</button>
+        <button class="btn-ghost" id="again-btn" type="button">Change my birth data</button>
+      </div>
+    </div>
+
+    <!-- ============ CTA ============ -->
+    <div class="cta" id="cta">
+      <div class="kicker">Go deeper · @k.saju.notes</div>
+      <h2 style="font-family:var(--serif);font-size:24px;margin-top:6px;color:var(--ivory)">One word is a handle, <em style="color:var(--gold-lt);font-style:italic">not a verdict.</em></h2>
+      <p class="lead" style="margin-top:8px;font-size:13.5px;color:var(--soft)">Your Day Master is the front door of a chart, not the whole house. The full 2027 Fire Goat reading looks at the season you were born in, whether your Day Master is strong or weak, and the structure your four pillars form.</p>
+      <div class="offers">
+        <a class="offer primary" href="https://leesaheart.gumroad.com/l/acuoyd" target="_blank" rel="noopener">
+          <div>
+            <div class="on">2027 Fire Goat (丁未) Pocket Guide</div>
+            <div class="od">6-page instant PDF · all 10 Day Masters · all 12 solar months to the minute · five-element burnout check · no birth data needed</div>
+          </div>
+          <div class="ob"><span class="pr">$4.99</span><span class="go">GET IT →</span></div>
+        </a>
+        <a class="offer" href="https://leesaheart.gumroad.com/l/k-saju-2027-year-ahead-30-page" target="_blank" rel="noopener">
+          <div>
+            <div class="on">2027 Year Ahead — 30-Page Personal Reading</div>
+            <div class="od">Your chart and Day Master, your strengths, the 2027 theme, and all 12 months read for you — from your birth date, time and place; by email in 24–72 h</div>
+          </div>
+          <div class="ob"><span class="pr"><s>$14</s>$9</span><span class="launch">launch · code NEWYEAR9</span><span class="go">SEE DETAILS →</span></div>
+        </a>
+        <a class="offer" href="https://leesaheart.gumroad.com/l/k-saju-2027-year-ahead-blueprint-100-page" target="_blank" rel="noopener">
+          <div>
+            <div class="on">2027 Year Ahead Blueprint — 100-Page Complete Reading</div>
+            <div class="od">Everything in the 30-page reading, plus your ten-year Daewoon luck cycles and deep dives on relationships &amp; love, work &amp; money — delivered in 2–4 days</div>
+          </div>
+          <div class="ob"><span class="pr"><s>$39</s>$29</span><span class="launch">launch · code NEWYEAR29</span><span class="go">SEE DETAILS →</span></div>
+        </a>
+      </div>
+      <p class="fine">Launch codes NEWYEAR9 / NEWYEAR29 run through Jan 20, 2027, 11:59 p.m. KST. Personal readings are built from the birth date, time and place you enter at checkout. Prices in USD.</p>
+    </div>
+
+    <details class="notes">
+      <summary>How this calculator works — method &amp; caveats</summary>
+      <div class="nb">
+        <p><b>Day pillar (your Day Master).</b> The 60-day sexagenary cycle is anchored to the Julian Day Number: <b>index = (JDN + 49) mod 60</b>, where 2000-01-01 is 戊午 (index 54). Your Day Master is the heavenly stem of that pillar — the 7th character of the eight.</p>
+        <p><b>Year &amp; month pillars.</b> The Saju year turns at <b>Ipchun (立春, solar longitude 315°)</b>, not on January 1 or Lunar New Year. The 12 month pillars switch at the 12 month-opening jie (節: 立春, 驚蟄, 清明, 立夏, 芒種, 小暑, 立秋, 白露, 寒露, 立冬, 大雪, 小寒). This page uses a table of those boundary instants for 1899–2030, computed from the astronomical solar-term calendar (寿星天文历 / sxtwl, checked against 6tail lunar: all 3,168 terms 1900–2030 agree within 26 seconds) and stored to the minute in KST. An analytic solar-longitude formula (Meeus low-precision, 315° for Ipchun) is kept in the engine as a cross-check — it agrees with the table within ±13 minutes across 1900–2030.</p>
+        <p><b>Hour pillar.</b> The hour branch follows two-hour blocks in <b>true solar time</b> when the correction is switched on: clock time → UTC → + longitude × 4 min → + equation of time (Spencer). 23:00–23:59 is treated as <b>夜子時 (late Rat hour)</b>: the day pillar stays on today's date and the hour stem is taken from the next day's stem (the common Korean convention; some schools instead roll the whole day pillar to the next day at 23:00 — 早子時).</p>
+        <p><b>If your birth time is unknown</b>, the hour pillar is omitted and nothing is guessed; your Day Master (which comes from the birth date) is unaffected, except when true solar time would move the date across midnight — a reason to tick "I don't know" only when you truly have no time.</p>
+        <p><b>Where your time zone sits on the map.</b> The preset fills in the standard meridian and a representative longitude; if you know your city's longitude, type it in. Longitude shifts the sun's noon by up to ±35 minutes across a typical zone — enough to move a birth near an odd hour onto the other side. The presets cover all seven US time zones (Eastern, Central, Mountain, Arizona, Pacific, Alaska, Hawaii); Arizona (Phoenix) and Hawaii (Honolulu) never observe daylight saving time, so choosing them switches the DST box off automatically.</p>
+        <p><b>What the one-word theme is.</b> 2027 is 丁未 — yin Fire over yin Earth. The year meets your Day Master through two ten gods: 丁 above, and 未's main qi 己 below. The one word is a handle for that pair, taken from the 2027 Fire Goat Pocket Guide; the full reading depends on the whole chart.</p>
+        <p><b>What this is not.</b> A traditional cultural reference, not a prediction, not medical, legal, financial or psychological advice. Nothing you type is stored or transmitted.</p>
+      </div>
+    </details>
+  </section>
+
+  <footer>
+    <b>Cultural reference only · Calculated 100% in your browser · No data leaves your device.</b><br>
+    Traditional Korean Saju (Four Pillars of Destiny) reference — not a prediction and not advice. Prepared with AI assistance from the classical calendar; the ten-god pairs and pillars were cross-checked by script.<br>
+    © 2027 K-Saju Notes · @k.saju.notes · <a href="https://leesaheart.gumroad.com" target="_blank" rel="noopener" style="color:var(--gold-lt);text-decoration:none">leesaheart.gumroad.com</a>
+  </footer>
+  <noscript><p style="margin-top:20px;color:#FFB4A2">This calculator runs entirely in your browser with JavaScript. Please enable JavaScript to use it.</p></noscript>
+</main>
+
+<!-- ======================================================================
+     ENGINE — pure functions + data, no DOM access (verified by verify.py)
+     ====================================================================== -->
+<script id="ks-engine">
+/* ===== KS-ENGINE START ===== */
+var KSaju = (function () {
+  'use strict';
+
+  var STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+  var STEM_PY = ['Gap','Eul','Byeong','Jeong','Mu','Gi','Gyeong','Sin','Im','Gye'];
+  var STEM_EL = ['Wood','Wood','Fire','Fire','Earth','Earth','Metal','Metal','Water','Water'];
+  var STEM_YY = ['Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin','Yang','Yin'];
+
+  var BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+  var BRANCH_PY = ['Ja','Chuk','In','Myo','Jin','Sa','O','Mi','Sin','Yu','Sul','Hae'];
+  var BRANCH_EL = ['Water','Earth','Wood','Wood','Earth','Fire','Fire','Earth','Metal','Metal','Earth','Water'];
+  var BRANCH_ANIMAL = ['Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat','Monkey','Rooster','Dog','Pig'];
+
+  var ELEMENTS = ['Wood','Fire','Earth','Metal','Water'];
+
+  // Hidden stems (main qi first) — same table as verify_saju_2027.py
+  var HIDDEN = {
+    '子':['癸'], '丑':['己','癸','辛'], '寅':['甲','丙','戊'], '卯':['乙'],
+    '辰':['戊','乙','癸'], '巳':['丙','庚','戊'], '午':['丁','己'], '未':['己','丁','乙'],
+    '申':['庚','壬','戊'], '酉':['辛'], '戌':['戊','辛','丁'], '亥':['壬','甲']
+  };
+  var PRODUCES = {Wood:'Fire', Fire:'Earth', Earth:'Metal', Metal:'Water', Water:'Wood'};
+  var CONTROLS = {Wood:'Earth', Earth:'Water', Water:'Fire', Fire:'Metal', Metal:'Wood'};
+
+  var TG_EN = {
+    '比肩':'Friend', '劫財':'Rob Wealth', '食神':'Eating God', '傷官':'Hurting Officer',
+    '正財':'Direct Wealth', '偏財':'Indirect Wealth', '正官':'Direct Officer',
+    '七殺':'Seven Killings', '正印':'Direct Resource', '偏印':'Indirect Resource'
+  };
+
+  /* ---------- ten gods ---------- */
+  function tenGod(dm, other) {
+    var dEl = STEM_EL[dm], oEl = STEM_EL[other];
+    var same = (STEM_YY[dm] === STEM_YY[other]);
+    var h;
+    if (oEl === dEl) h = same ? '比肩' : '劫財';
+    else if (PRODUCES[dEl] === oEl) h = same ? '食神' : '傷官';
+    else if (CONTROLS[dEl] === oEl) h = same ? '偏財' : '正財';
+    else if (CONTROLS[oEl] === dEl) h = same ? '七殺' : '正官';
+    else h = same ? '偏印' : '正印';
+    return { hanja: h, en: TG_EN[h] };
+  }
+
+  function stemIndexByChar(c){ return STEMS.indexOf(c); }
+  function branchIndexByChar(c){ return BRANCHES.indexOf(c); }
+
+  /* ---------- day pillar: Julian Day Number ---------- */
+  function jdn(y, m, d) {
+    var a = Math.floor((14 - m) / 12);
+    var yy = y + 4800 - a;
+    var mm = m + 12 * a - 3;
+    return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+  }
+  function dayIndex(y, m, d) {
+    return (((jdn(y, m, d) + 49) % 60) + 60) % 60;   // 2000-01-01 -> 54 = 戊午
+  }
+  function pil(idx) {
+    return { stem: idx % 10, branch: idx % 12, hanja: STEMS[idx % 10] + BRANCHES[idx % 12] };
+  }
+
+  /* ---------- solar-term table (12 jie per year, 1899-2030) ----------
+     Each row: 12 values, base36, 4 chars each = minutes after Jan 1 00:00 KST
+     of that year, for 立春 驚蟄 清明 立夏 芒種 小暑 立秋 白露 寒露 立冬 大雪 小寒(next Jan). */
+  var TERM_YEAR0 = 1899;
+  var TERM_NAMES = ['立春','驚蟄','清明','立夏','芒種','小暑','立秋','白露','寒露','立冬','大雪','小寒'];
+  var TERM_ROWS = [
+    '12771za22wv93v1a4tp55sml6rio7q2o8o3k9ljnaiitbf94',
+    '12gs1zjm2x4t3vav4tyr5swa6rsf7qch8odd9ltgaiskbfit',
+    '12qg1ztb2xek3vkq4u8o5t686s2a7qma8on69m3aaj2hbfss',
+    '130e20382xod3vuf4ui85tfm6sbm7qvm8owl9mcuajc5bg2k',
+    '13a720cz2xy23w414urv5tpd6slg7r5i8p6i9mmpajlzbgcd',
+    '13k020ms2y7v3wdv4v1p5tz86svc7rfe8pgc9mwhajvpbgm3',
+    '12ps1zsm2xdq3vjq4u7i5t4w6s0x7qky8olw9m22aj1bbfrp',
+    '12zg202c2xnj3vtk4uhd5ter6sas7qus8ovr9mbzajb9bg1n',
+    '139b20c32xx73w364uqx5tob6skc7r4e8p5f9mloajkzbgbd',
+    '13iz20lq2y6s3wcq4v0j5ty06su37re48pf39mvaajukbgkx',
+    '12ol1zrd2xch3vij4u6e5t3w6rzy7qjz8okv9m11aj0bbfqq',
+    '12yf20192xmb3vs74ufw5td96s997qta8ou99mahaj9tbg09',
+    '137y20ar2xvt3w1o4upe5tmt6siw7r318p439mkbajjkbg9v',
+    '13hi20k92y5c3wbb4uz35twl6ssp7rcu8pdv9mu3ajtbbgjm',
+    '12n71zpx2xb03vgz4u4p5t236ry47qi68oj89lziaiytbfp7',
+    '12wt1zzk2xkm3vqk4uec5tbr6s7t7qrw8osz9m9baj8pbfz4',
+    '136p209c2xu93w034uns5tl86shc7r1h8p2l9miyajicbg8s',
+    '13ge20j12y3y3w9q4uxe5tuu6sqz7rb58pc89msiajrubgi9',
+    '12ly1zop2x9q3vfm4u3b5t0q6rwu7qgz8oi29lydaixpbfo4',
+    '12vt1zyl2xjl3vpe4ucz5ta86s677qqb8org9m7vaj7abfxr',
+    '135f20852xt53vyy4uml5tjx6sfy7r048p199mhoajh2bg7h',
+    '13f220hr2y2r3w8n4uwe5ttv6spy7ra38pb59mrhajqubgha',
+    '12kw1znl2x8l3veg4u255szj6rvj7qfm8ogn9lwxaiwbbfmt',
+    '12ui1zxa2xia3vo54ubu5t996s5d7qpi8oql9m6xaj6bbfwq',
+    '134c20702xry3vxq4ule5tiu6sf07qz98p0f9mgsajg5bg6i',
+    '13e220go2y1l3w7e4uv25tsh6soo7r8x8pa49mqhajptbgg5',
+    '12jp1zmc2x7a3vd64u0w5syd6ruj7qes8ofz9lweaivsbfm6',
+    '12tq1zwc2xh63vmw4uai5t7u6s3w7qo48opd9m5waj5fbfvx',
+    '133i20622xqu3vwh4uk15the6sdj7qxt8oz39mflajf2bg5j',
+    '13d420fp2y0j3w674utt5tr86snf7r7q8p8y9mpdajotbgfa',
+    '12ix1zlk2x6f3vc44tzn5sww6rsx7qd48oeb9luraiu8bfkr',
+    '12sf1zv52xg13vlr4u9a5t6k6s2l7qms8oo19m4kaj43bfuk',
+    '1325204q2xpk3vva4uiu5tg66sc97qwh8oxr9meaajdsbg49',
+    '13bt20ed2xz63w4v4usg5tps6slw7r638p7a9mnqajn6bgdn',
+    '12h91zjv2x4q3vai4ty55svk6rrq7qbx8od49ltjaiszbfjg',
+    '12r41ztq2xek3vk74u7p5t506s147qlc8oml9m33aj2lbft2',
+    '130p203a2xo23vto4uh65tei6sao7qv08owc9mcuajc9bg2n',
+    '13a520cp2xxj3w384uqv5toa6skj7r4x8p689mmrajm6bgck',
+    '12g21zik2x3d3v934twn5sty6rq17qab8obn9ls7airqbfi7',
+    '12pr1zsa2xd13vin4u675t3j6rzp7qk08old9m20aj1mbfs4',
+    '12zm20222xmp3vs94ufs5td66s9f7qtu8ov99mbwajbhbg20',
+    '139k20c02xwn3w244upk5tmw6sj37r3h8p4u9mlfajkybgbg',
+    '12f21zhm2x2d3v7y4tvf5ssr6roy7q9c8oaq9lrcaiqwbfhe',
+    '12p11zrl2xcc3vhv4u595t2g6ryi7qiu8oka9m0zaj0nbfr7',
+    '12ys201b2xlz3vrh4uev5tc36s877qsj8oty9manaja9bg0r',
+    '138b20as2xvi3w144uon5tm06si77r2k8p3x9mkjajk4bgam',
+    '12e71zgq2x1g3v714tuh5srr6rnt7q828o9d9lpyaipkbfg4',
+    '12ns1zqd2xb33vgl4u415t1b6rxg7qhr8oj59lzraizcbfpu',
+    '12xe1zzw2xkk3vq34udj5taw6s757qrl8ot19m9oaj98bfzo',
+    '1376209m2xu93vzs4un85tkj6sgq7r158p2k9mj7ajiqbg95',
+    '12cn1zf32wzs3v5d4tsv5sq86rmf7q6u8o8b9lp0aiolbff3',
+    '12ml1zoz2x9k3vf14u2f5szp6rvv7qga8ohs9lykaiyabfou',
+    '12wd1zyr2xj93vol4ubx5t966s5d7qpu8orc9m83aj7qbfya',
+    '135t20872xsr3vy64ulk5tix6sf77qzq8p189mhyajhkbg82',
+    '12bm1ze22wyp3v444trg5son6rkr7q558o6m9lndain1bfdl',
+    '12l71znp2x8b3vdq4u115sy76rub7qeq8og99lx3aiwsbfnc',
+    '12uu1zx72xhr3vn64uaj5t7u6s427qok8oq49m6xaj6nbfx6',
+    '134o20702xrj3vwy4ukc5thm6sds7qy78ozo9mgeajg2bg6m',
+    '12a71zcm2wx73v2m4tq15snc6rjk7q408o5i9lm8ailwbfcg',
+    '12k11zmh2x703vcd4tzo5swx6rt57qdn8of79lw0aivqbfma',
+    '12tu1zw92xgr3vm34u9c5t6k6s2s7qnc8ooy9m5qaj5dbfvu',
+    '133b205o2xq83vvn4uj15tgd6sco7qx98oyx9mfqajfebg5v',
+    '129a1zbn2ww63v1l4toy5sm76ric7q2t8o4f9llaail2bfbn',
+    '12j51zlh2x5y3vb94tyj5svr6rry7qcf8oe29luzaiutbfle',
+    '12sw1zv52xfj3vks4u825t5e6s1p7qmc8oo09m4waj4pbfva',
+    '132t20542xpi3vur4ui05tf86sbg7qvz8oxl9mefaje5bg4q',
+    '128a1zap2wv73v0i4tnq5skx6rh57q1o8o3b9lk7aijybfai',
+    '12i21zkf2x4w3va64txe5suj6rqp7qb88ocx9ltvaitqbfkc',
+    '12rv1zu62xel3vjt4u705t456s0b7qku8omh9m3daj35bftq',
+    '1317203i2xnx3vt84ugj5tdu6sa37qun8owa9md5ajcwbg3h',
+    '126z1z9b2wtr3uz24tmb5sjk6rfq7q078o1t9linaiifbf92',
+    '12gm1ziy2x3e3v8m4tvs5ssz6rp67q9q8obe9lsaais1bfil',
+    '12q11zsb2xco3vhw4u555t2f6rys7qji8olb9m29aj20bfsi',
+    '12zw20242xmh3vrp4uey5tc76s8g7qt38ouu9mbrajbjbg21',
+    '125g1z7p2ws23uxa4tkj5shr6re17pyn8o0f9lhgaihabf7w',
+    '12fc1zhj2x1t3v6y4tu45srb6rnl7q898oa39lr6air5bfhu',
+    '12pb1zri2xbp3vgr4u3u5t0z6rx97qhx8ojq9m0raj0mbfr9',
+    '12yr20102xla3vqe4udj5tar6s727qrs8otm9manajahbg13',
+    '124l1z6w2wra3uwg4tjk5sgo6rcu7pxg8nz89lgaaig7bf6v',
+    '12ef1zgq2x133v694ttb5sqd6rmi7q728o8v9lpyaipwbfgk',
+    '12o01zq82xai3vfn4u2t5t016rwb7qh08oiu9lzxaizubfqh',
+    '12xx20042xkf3vpk4ucs5ta06s697qqt8osj9m9iaj9dbg01',
+    '123j1z5t2wq53uvb4tih5sfo6rbx7pwj8nya9lf8aif3bf5r',
+    '12d91zfj2wzt3v4w4ts05sp76rli7q688o829lp4aip0bffn',
+    '12n41zpb2x9k3ven4u1q5syv6rv67qfw8ohr9lysaiymbfp5',
+    '12wj1zyp2xiy3vo34ub95t8h6s4u7qpm8orj9m8maj8gbfyz',
+    '122c1z4g2woq3utv4th05se76rag7pv58nx19le5aie4bf4s',
+    '12c81zec2wyi3v3j4tqk5snp6rjy7q4n8o6j9lnpainpbfed',
+    '12ls1znu2x7w3vcu4tzv5sx36rth7qec8ogc9lxiaixgbfo4',
+    '12vj1zxn2xhr3vmq4u9r5t6x6s387qo08opx9m71aj6ybfxm',
+    '12131z3a2wni3usi4tfh5scj6r8s7pti8nvf9lcmaiclbf39',
+    '12aq1zcv2wx13v1z4toy5sm06ria7q318o529lmbaimebfd4',
+    '12kk1zmo2x6t3vbr4tyq5svt6rs17qcr8oep9lvwaivwbfml',
+    '12u01zw42xg93vl94u8a5t5g6s1r7qmi8oof9m5laj5kbfw9',
+    '11zp1z1v2wm13ur24te35sb86r7i7ps88nu49lbaaibabf20',
+    '129j1zbq2wvw3v0u4tnt5skv6rh47q1v8o3t9ll0aikzbfbm',
+    '12j11zl42x583va64tx65sud6rqs7qbp8odr9lv0aiuybflj',
+    '12sw1zuy2xf23vk24u755t4c6s0p7qli8onj9m4raj4qbfvc',
+    '11yq1z0s2wkw3upv4tcx5sa16r6c7pr58nt59lafaiahbf16',
+    '128l1zal2wul3uzf4tmd5sji6rfw7q0s8o2w9lk8aikebfb5',
+    '12il1zkm2x4l3v9d4tw95std6rpq7qam8oco9ltyaitzbfkp',
+    '12s41zu72xe83vj24u5z5t326rzf7qkb8ome9m3oaj3pbfud',
+    '11xt1yzw2wk03uox4tbu5s8v6r547ppy8ns19l9dai9hbf08',
+    '127o1z9s2wtu3uyp4tll5sik6rer7pzj8o1l9liyaij2bf9s',
+    '12h51zj52x343v7y4tuw5ss06roc7q988obd9lspaistbfjj',
+    '12qw1zsw2xcv3vhq4u4q5t1v6ry87qj18ol19m2baj2dbft3',
+    '11wj1yyl2wim3unh4tae5s7h6r3r7pol8nql9l7uai7xbeyn',
+    '12631z852ws43uwv4tjp5sgr6rd57py38o099lhnaihrbf8g',
+    '12fu1zhu2x1t3v6k4ttf5sqi6rmv7q7t8o9z9lrcairebfi1',
+    '12pc1zrb2xba3vg34u305t036rwg7qhe8ojl9m0zaj12bfrq',
+    '11v21yx02wgy3ulr4t8n5s5p6r217pmy8np49l6kai6sbexl',
+    '12501z6y2wqu3uvk4tid5sfe6rbp7pwl8nyq9lg6aigebf77',
+    '12el1zgi2x0c3v4z4trr5sou6rl97q6a8o8j9lpzaiq5bfgw',
+    '12oa1zq92xa63vew4u1q5syt6rv77qg58oic9lzqaizvbfqm',
+    '11u11yw32wg23uku4t7n5s4n6r0w7pls8nny9l5eai5lbewc',
+    '123r1z5q2wpn3uub4th35se36rae7pvd8nxn9lf7aifgbf69',
+    '12dm1zfk2wzf3v454tqy5so06rkd7q5c8o7j9lozaip5bffw',
+    '12na1zp82x933vdu4u0o5sxr6ru57qf38oh99lyoaiytbfpk',
+    '11sy1yux2wet3ujj4t6d5s3f6qzs7pkr8nmy9l4eai4lbevd',
+    '122s1z4s2wop3utd4tg55sd66r9j7pui8nwr9le8aieebf53',
+    '12ce1zea2wy33v2r4tpi5smk6rj17q458o6i9lo0aio6bfeu',
+    '12m31znx2x7q3vcf4tza5swe6rsu7qdw8og79lxqaixxbfon',
+    '11rz1ytu2wdn3uib4t545s256qyi7pjh8nlr9l3bai3lbeue',
+    '121r1z3k2wn83urq4tee5sbe6r7t7psw8nva9lcxaidabf45',
+    '12bi1zdc2wx13v1j4to65sl66rhn7q2r8o539lmnaimxbfdp',
+    '12l31zmz2x6q3vba4txy5suw6rr97qcb8oeo9lw8aiwhbfn9',
+    '11qm1ysj2wcc3ugx4t3k5s0h6qwr7phs8nk59l1sai24besz',
+    '120e1z2b2wm43uqo4tdc5sa96r6i7prh8ntt9lbgaibsbf2m',
+    '129y1zbr2wvh3v014tmp5sjp6rg27q148o3h9ll2aildbfc6',
+    '12jj1zlc2x533v9o4twg5sti6rpx7qay8od89luraiv0bflu',
+    '11p81yr52way3ufj4t2a5rza6qvn7pgo8niy9l0gai0pberi',
+    '11yw1z0r2wkh3uoy4tbk5s8j6r4z7pq48nsl9la8aiajbf1b'
+  ];
+  var TERM_LIST = null;
+  var KST_MS = 9 * 3600000;
+
+  function terms() {
+    if (TERM_LIST) return TERM_LIST;
+    TERM_LIST = [];
+    for (var i = 0; i < TERM_ROWS.length; i++) {
+      var y = TERM_YEAR0 + i, row = TERM_ROWS[i];
+      for (var k = 0; k < 12; k++) {
+        var mins = parseInt(row.substr(k * 4, 4), 36);
+        TERM_LIST.push({ y: y, k: k, ms: Date.UTC(y, 0, 1) - KST_MS + mins * 60000, mins: mins });
+      }
+    }
+    return TERM_LIST;
+  }
+  function termMs(year, k) {
+    if (k === 12) { year += 1; k = 0; }
+    return terms()[(year - TERM_YEAR0) * 12 + k].ms;
+  }
+  // KST wall-clock parts of a term instant
+  function termKst(year, k) {
+    var d = new Date(termMs(year, k) + KST_MS);
+    return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+  }
+
+  // Solar-longitude (Meeus, low precision) — analytic cross-check / fallback for the table
+  var RAD = Math.PI / 180;
+  function solarLongitude(jdUT) {
+    var T = (jdUT - 2451545.0) / 36525.0;
+    var L0 = 280.46646 + 36000.76983 * T + 0.0003032 * T * T;
+    var M = 357.52911 + 35999.05029 * T - 0.0001537 * T * T;
+    var C = (1.914602 - 0.004817 * T - 0.000014 * T * T) * Math.sin(M * RAD)
+          + (0.019993 - 0.000101 * T) * Math.sin(2 * M * RAD)
+          + 0.000289 * Math.sin(3 * M * RAD);
+    var om = 125.04 - 1934.136 * T;
+    var lam = L0 + C - 0.00569 - 0.00478 * Math.sin(om * RAD);
+    return ((lam % 360) + 360) % 360;
+  }
+  function findSolarLongitude(targetDeg, guessUtcMs) {
+    var jd = guessUtcMs / 86400000 + 2440587.5;
+    for (var i = 0; i < 40; i++) {
+      var d = solarLongitude(jd) - targetDeg;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      if (Math.abs(d) < 1e-7) break;
+      jd -= d / 0.9856474;
+    }
+    return Math.round((jd - 2440587.5) * 86400000);
+  }
+  // target longitude for the 12 jie: 立春 315, 驚蟄 345, 清明 15, ... 小寒 285
+  function jieLongitude(k) { return (315 + 30 * k) % 360; }
+
+  /* ---------- solar pillars from an absolute instant (UTC ms) ---------- */
+  function solarAt(utcMs) {
+    var list = terms(), lo = 0, hi = list.length - 1, idx = -1;
+    if (utcMs < list[0].ms) return null;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (list[mid].ms <= utcMs) { idx = mid; lo = mid + 1; } else { hi = mid - 1; }
+    }
+    if (idx < 0) return null;
+    var t = list[idx];
+    var ys = (((t.y - 4) % 10) + 10) % 10;             // solar year stem (from 立春 of t.y)
+    var yb = (((t.y - 4) % 12) + 12) % 12;
+    var startStem = (2 * (ys % 5) + 2) % 10;           // 五虎遁: 甲/己 -> 丙寅 ...
+    var mStem = (startStem + t.k) % 10;
+    var mBranch = (2 + t.k) % 12;
+    return {
+      year: t.y, k: t.k, termName: TERM_NAMES[t.k], termMs: t.ms,
+      yearStem: ys, yearBranch: yb, monthStem: mStem, monthBranch: mBranch,
+      yearIndex: (ys * 6 - yb * 5 + 60) % 60
+    };
+  }
+
+  /* ---------- equation of time (Spencer 1971), minutes ---------- */
+  function eotMinutes(utcMs) {
+    var d = new Date(utcMs);
+    var start = Date.UTC(d.getUTCFullYear(), 0, 1);
+    var doy = (utcMs - start) / 86400000;
+    var B = 2 * Math.PI * (doy - 1) / 365;
+    return 229.18 * (0.000075 + 0.001868 * Math.cos(B) - 0.032077 * Math.sin(B)
+      - 0.014615 * Math.cos(2 * B) - 0.040849 * Math.sin(2 * B));
+  }
+
+  /* ---------- editorial content (from the 2027 Fire Goat Pocket Guide) ---------- */
+  var DM_INFO = [
+    { hanja:'甲', pinyin:'Gap',    element:'Wood',  yy:'Yang', image:'The Great Tree',   note:'Tall, upright, built to last — the one others lean on.' },
+    { hanja:'乙', pinyin:'Eul',    element:'Wood',  yy:'Yin',  image:'The Climbing Vine', note:'Flexible and resourceful — it bends, it climbs, it gets there.' },
+    { hanja:'丙', pinyin:'Byeong', element:'Fire',  yy:'Yang', image:'The Sun',          note:'Visible and generous — warmth you can feel across a room.' },
+    { hanja:'丁', pinyin:'Jeong',  element:'Fire',  yy:'Yin',  image:'The Candle Flame', note:'Focused and warm — a small light that holds steady in the dark.' },
+    { hanja:'戊', pinyin:'Mu',     element:'Earth', yy:'Yang', image:'The Mountain',     note:'Steady and dependable — slow to move, hard to move.' },
+    { hanja:'己', pinyin:'Gi',     element:'Earth', yy:'Yin',  image:'The Garden Soil',  note:'Nurturing and adaptable — quiet ground where things grow.' },
+    { hanja:'庚', pinyin:'Gyeong', element:'Metal', yy:'Yang', image:'The Iron Blade',   note:'Decisive and principled — quick to cut what is not true.' },
+    { hanja:'辛', pinyin:'Sin',    element:'Metal', yy:'Yin',  image:'The Jewel',        note:'Precise and elegant — polished, prized, easily underestimated.' },
+    { hanja:'壬', pinyin:'Im',     element:'Water', yy:'Yang', image:'The Ocean',        note:'Wide and moving — full of possibility, impossible to fence in.' },
+    { hanja:'癸', pinyin:'Gye',    element:'Water', yy:'Yin',  image:'The Rain & Dew',   note:'Gentle and intuitive — it seeps in, and everything turns green.' }
+  ];
+
+  var THEME = [
+    { word:'SHOW',   line:'Show your work; sell the skill you already have. 未 is a wood storehouse — home base and savings.', watch:'傷官 doesn’t whisper: mind the sharp edge with bosses and partners, and finish before you announce.' },
+    { word:'MAKE',   line:'The gentle maker’s year: teach, craft, post what you enjoy making — side income can come from clients, gigs or content you already love.', watch:'食神 and 偏財 both love a treat — set the budget before the good life sets it for you.' },
+    { word:'SHARE',  line:'Fire meets fire: collab, share the stage, and make the audience see what you do. Big talk, bigger bills — watch them both.', watch:'劫財 is money-leaves-as-fast-as-it-arrives: lending, splurging, partnership splits. Don’t burn a bridge on stage.' },
+    { word:'OWN',    line:'The year’s stem is your own: a quiet, self-owned year. Set your own pace, rest without apology, and feed the craft you love.', watch:'比肩 turns independence into stubbornness fast — don’t do alone what a partner would halve.' },
+    { word:'LEARN',  line:'Support arrives — a course, a credential, a mentor, a place to stand. A mountain gets a door in 2027; walk through it.', watch:'劫財 in the branch: the help has a price tag (tuition, shared rent). Read the title or the rule twice.' },
+    { word:'NICHE',  line:'Study one specific thing, trust your own read of it, and work solo where solo suits you.', watch:'偏印 lives on late nights and over-thinking — isolation is the trap, so show someone your draft.' },
+    { word:'SIGN',   line:'The classic career pair (官印相生): title, rules, responsibility. Say yes to the formal offer, the interview, the license.', watch:'未 is hot, dry earth with 丁 fire inside — count the hours before you sign, and negotiate the pay.' },
+    { word:'FINISH', line:'Pressure into strategy (殺印相生): pick one hard thing and finish it — don’t take five.', watch:'Give the pressure an outlet; make sure the solo thinking is planning, not spiraling.' },
+    { word:'COMMIT', line:'Money meets commitment — and 丁壬合 pairs the year’s stem with you. Contracts, salary, a serious yes; the river finds its channel.', watch:'正官 asks for a commitment, so read the terms first — one clever remark can undo a deal.' },
+    { word:'ANSWER', line:'An opportunity with a deadline: the side door opens, and it comes with pressure. Answer with craft, not panic.', watch:'七殺 wants a decision, not another draft. Don’t spend money you haven’t earned yet.' }
+  ];
+
+  /* ---------- month pillars of a solar year ---------- */
+  function monthPillar(solarYear, k) {
+    var ys = (((solarYear - 4) % 10) + 10) % 10;
+    var startStem = (2 * (ys % 5) + 2) % 10;
+    return { stem: (startStem + k) % 10, branch: (2 + k) % 12 };
+  }
+
+  /* ---------- the main calculation ---------- */
+  function compute(o) {
+    var y = o.y, m = o.m, d = o.d;
+    if (!(y >= 1900 && y <= 2030)) throw new Error('Year must be between 1900 and 2030.');
+    if (!(m >= 1 && m <= 12) || !(d >= 1 && d <= 31)) throw new Error('Invalid date.');
+
+    var known = (o.hour !== null && o.hour !== undefined && o.minute !== null && o.minute !== undefined);
+    var hour = known ? o.hour : 0, minute = known ? o.minute : 0;
+    var offsetMin = o.utcOffsetMin + (o.dst ? 60 : 0);
+    var lon = o.lon;
+
+    var utcMs = known
+      ? Date.UTC(y, m - 1, d, hour, minute, 0) - offsetMin * 60000
+      : Date.UTC(y, m - 1, d, 12, 0, 0) - offsetMin * 60000;
+
+    var sol = solarAt(utcMs);
+    if (!sol) throw new Error('Date outside supported range (1900–2030).');
+
+    var eot = eotMinutes(utcMs);
+    var tstShiftMin = lon * 4 + eot;
+    var tstApplied = false, localMs;
+
+    if (known) {
+      if (o.useTST) { tstApplied = true; localMs = utcMs + Math.round(tstShiftMin * 60000); }
+      else localMs = utcMs + offsetMin * 60000;
+    } else {
+      localMs = Date.UTC(y, m - 1, d, 12, 0, 0);       // noon of the civil date; hour pillar omitted
+    }
+
+    var ld = new Date(localMs);
+    var ly = ld.getUTCFullYear(), lm = ld.getUTCMonth() + 1, ldd = ld.getUTCDate();
+    var lh = ld.getUTCHours(), lmi = ld.getUTCMinutes();
+
+    var dIdx = dayIndex(ly, lm, ldd);
+    var dp = pil(dIdx);
+
+    // did true solar time (or a DST/offset mismatch) move the civil day?
+    var civil = Date.UTC(y, m - 1, d);
+    var localDay = Date.UTC(ly, lm - 1, ldd);
+    var dayShift = Math.round((localDay - civil) / 86400000);
+
+    var hourBranch = null, hourStem = null, lateRat = false;
+    if (known) {
+      hourBranch = Math.floor((((lh + 1) % 24) / 2));           // 23,0 -> 子 ... 21,22 -> 亥
+      var stemDayIdx = dIdx;
+      if (lh === 23) { lateRat = true; stemDayIdx = (dIdx + 1) % 60; }  // 夜子時: hour stem from next day's stem
+      var ziStem = (2 * ((stemDayIdx % 10) % 5)) % 10;          // 五鼠遁: 甲/己 -> 甲子 ...
+      hourStem = (ziStem + hourBranch) % 10;
+    }
+
+    // five-element counts (stem + branch element of each pillar)
+    var counts = { Wood: 0, Fire: 0, Earth: 0, Metal: 0, Water: 0 };
+    var pObjs = [
+      { stem: sol.yearStem, branch: sol.yearBranch },
+      { stem: sol.monthStem, branch: sol.monthBranch },
+      { stem: dp.stem, branch: dp.branch }
+    ];
+    if (known) pObjs.push({ stem: hourStem, branch: hourBranch });
+    for (var i = 0; i < pObjs.length; i++) {
+      counts[STEM_EL[pObjs[i].stem]]++;
+      counts[BRANCH_EL[pObjs[i].branch]]++;
+    }
+
+    // 2027 theme for this Day Master
+    var dm = dp.stem;
+    var tgYearStem = tenGod(dm, 3);          // 丁 (index 3)
+    var weiMain = stemIndexByChar(HIDDEN['未'][0]);  // 己 (index 5)
+    var tgYearBranch = tenGod(dm, weiMain);
+    var hiddenWei = HIDDEN['未'].map(function (hs) { return { stem: hs, tg: tenGod(dm, stemIndexByChar(hs)) }; });
+
+    // 12 solar months of the 2027 solar year (立春 2027 -> 立春 2028)
+    var months = [];
+    for (var k = 0; k < 12; k++) {
+      var mp = monthPillar(2027, k);
+      var mainQi = stemIndexByChar(HIDDEN[BRANCHES[mp.branch]][0]);
+      months.push({
+        k: k,
+        stem: mp.stem, branch: mp.branch,
+        hanja: STEMS[mp.stem] + BRANCHES[mp.branch],
+        animal: BRANCH_ANIMAL[mp.branch],
+        tgStem: tenGod(dm, mp.stem),
+        tgBranch: tenGod(dm, mainQi),
+        startMs: termMs(2027, k),
+        endMs: termMs(2027, k + 1),
+        hot: (k === 5)                          // 丁未 month repeats the year pillar
+      });
+    }
+
+    // nearest solar-term boundary (for the "born near a boundary" note)
+    var list = terms(), near = Infinity;
+    for (var t2 = 0; t2 < list.length; t2++) {
+      var diff = Math.abs(list[t2].ms - utcMs);
+      if (diff < near) near = diff;
+    }
+    // birth time unknown but a solar-term boundary falls inside that local calendar day
+    var termOnBirthDay = false;
+    if (!known) {
+      var dayStart = Date.UTC(y, m - 1, d) - offsetMin * 60000;
+      var dayEnd = dayStart + 86399999;
+      for (var q = 0; q < list.length; q++) {
+        if (list[q].ms >= dayStart && list[q].ms <= dayEnd) { termOnBirthDay = true; break; }
+      }
+    }
+
+    return {
+      ok: true,
+      input: { y: y, m: m, d: d, hour: known ? hour : null, minute: known ? minute : null, utcOffsetMin: o.utcOffsetMin, dst: !!o.dst, lon: lon, useTST: !!o.useTST },
+      known: known,
+      utcMs: utcMs,
+      utcISO: new Date(utcMs).toISOString(),
+      offsetMin: offsetMin,
+      local: { y: ly, m: lm, d: ldd, h: lh, min: lmi, iso: ly + '-' + pad2(lm) + '-' + pad2(ldd), time: pad2(lh) + ':' + pad2(lmi) },
+      dayShift: dayShift,
+      lateRat: lateRat,
+      dayIndex: dIdx,
+      dm: dm,
+      pillars: {
+        year: { stem: sol.yearStem, branch: sol.yearBranch },
+        month: { stem: sol.monthStem, branch: sol.monthBranch },
+        day: { stem: dp.stem, branch: dp.branch },
+        hour: known ? { stem: hourStem, branch: hourBranch } : null
+      },
+      solar: sol,
+      tst: { applied: tstApplied, shiftMin: tstShiftMin, lonMin: lon * 4, zoneLonMin: lon * 4 - o.utcOffsetMin, eotMin: eot },
+      elements: counts,
+      charCount: known ? 8 : 6,
+      theme: { word: THEME[dm].word, line: THEME[dm].line, watch: THEME[dm].watch, tgStem: tgYearStem, tgBranch: tgYearBranch, hiddenWei: hiddenWei },
+      months: months,
+      ipchun2027: termMs(2027, 0),
+      nearestTermMin: near / 60000,
+      termOnBirthDay: termOnBirthDay
+    };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  return {
+    STEMS: STEMS, STEM_PY: STEM_PY, STEM_EL: STEM_EL, STEM_YY: STEM_YY,
+    BRANCHES: BRANCHES, BRANCH_PY: BRANCH_PY, BRANCH_EL: BRANCH_EL, BRANCH_ANIMAL: BRANCH_ANIMAL,
+    ELEMENTS: ELEMENTS, HIDDEN: HIDDEN, TG_EN: TG_EN,
+    DM_INFO: DM_INFO, THEME: THEME, TERM_NAMES: TERM_NAMES,
+    jdn: jdn, dayIndex: dayIndex, tenGod: tenGod, solarAt: solarAt, solarLongitude: solarLongitude,
+    findSolarLongitude: findSolarLongitude, jieLongitude: jieLongitude,
+    termMs: termMs, termKst: termKst, terms: terms, eotMinutes: eotMinutes,
+    monthPillar: monthPillar, compute: compute
+  };
+})();
+/* ===== KS-ENGINE END ===== */
+</script>
+
+<!-- ======================================================================
+     UI — renders the result from KSaju.compute()
+     ====================================================================== -->
+<script id="ks-ui">
+(function () {
+  'use strict';
+  var K = KSaju;
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('form'), errEl = $('err'), result = $('result');
+  var fMonth = $('f-month'), fDay = $('f-day'), fYear = $('f-year');
+  var fHour = $('f-hour'), fMinute = $('f-minute'), fAmpm = $('f-ampm');
+  var fUnknown = $('f-unknown'), fZone = $('f-zone');
+  var fUtcOffset = $('f-utc-offset'), fCustomPlace = $('f-custom-place'), fCustomWrap = $('f-custom-wrap');
+  var fLon = $('f-lon'), fDst = $('f-dst'), fTst = $('f-tst');
+
+  var MONTH_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WEEK = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function kstDate(ms) { return new Date(ms + 9 * 3600000); }
+  function fmtClock(d) {   // d = Date whose UTC fields are the wall clock we want
+    return WEEK[d.getUTCDay()] + ' · ' + MONTH_SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear() + ' · ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes());
+  }
+  function fmtShort(ms) { var d = kstDate(ms); return MONTH_SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate(); }
+  function fmtLongKst(ms) {
+    var d = kstDate(ms);
+    return MONTH_SHORT[d.getUTCMonth()] + ' ' + d.getUTCDate() + ', ' + d.getUTCFullYear() + ' · ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ' KST';
+  }
+
+  // 12-hour picker (Hour · Min · AM/PM) -> 24-hour clock for the engine.
+  // 12:xx AM -> 00:xx · 12:xx PM -> 12:xx · 1:xx PM -> 13:xx · 11:xx PM -> 23:xx
+  function to24(h12, ampm) {
+    if (ampm === 'PM') return h12 === 12 ? 12 : h12 + 12;
+    return h12 === 12 ? 0 : h12;
+  }
+  function fmt12(h24, min) {
+    var h = h24 % 12; if (h === 0) h = 12;
+    return h + ':' + p2(min) + ' ' + (h24 >= 12 ? 'PM' : 'AM');
+  }
+
+  // time zone: the preset cities, or a custom UTC offset the visitor picks
+  var dstNote = $('dst-note');
+  var autoLon = fLon.value;                       // the last longitude we filled in automatically
+  function setAutoLon(v) { fLon.value = String(v); autoLon = fLon.value; }
+  function meridianOf(offMin) {                   // standard meridian = offset (hours) × 15°
+    var lon = offMin / 4;
+    if (lon > 180) lon -= 360;                    // UTC+14 reads as 150°W, still inside -180..180
+    return lon;
+  }
+  function offsetText(mins) {
+    var a = Math.abs(mins);
+    return 'UTC' + (mins < 0 ? '-' : '+') + p2(Math.floor(a / 60)) + ':' + p2(a % 60);
+  }
+  function isCustomZone() { return fZone.value === 'custom'; }
+  function customOffset() { var n = parseInt(fUtcOffset.value, 10); return isNaN(n) ? 0 : n; }
+  function customPlace() { return fCustomPlace.value.replace(/\s+/g, ' ').trim(); }
+
+  // What the result needs to name the birthplace and read its clock.
+  function zoneInfo() {
+    if (isCustomZone()) {
+      var off = customOffset(), place = customPlace();
+      return {
+        custom: true, off: off, meridian: meridianOf(off), place: place,
+        label: place ? place + ' (' + offsetText(off) + ')' : offsetText(off)
+      };
+    }
+    var op = fZone.options[fZone.selectedIndex];
+    return {
+      custom: false,
+      off: parseInt(op.getAttribute('data-off'), 10),
+      meridian: parseFloat(op.getAttribute('data-lon')),
+      place: '',
+      label: op.text
+    };
+  }
+
+  function syncZone() {
+    if (isCustomZone()) {
+      fCustomWrap.hidden = false;
+      setAutoLon(meridianOf(customOffset()));     // default longitude = the offset's standard meridian
+      fDst.disabled = false;
+      dstNote.hidden = true; dstNote.textContent = '';
+      return;
+    }
+    fCustomWrap.hidden = true;
+    var op = fZone.options[fZone.selectedIndex];
+    if (!op) return;
+    if (op.getAttribute('data-lon') !== null) setAutoLon(op.getAttribute('data-lon'));
+    var nodst = op.getAttribute('data-nodst') === '1';
+    if (nodst) { fDst.checked = false; fDst.disabled = true; }
+    else { fDst.disabled = false; }
+    dstNote.hidden = !nodst;
+    dstNote.textContent = nodst ? 'No daylight saving time here — DST is switched off automatically.' : '';
+  }
+  fZone.addEventListener('change', syncZone);
+  fUtcOffset.addEventListener('change', function () {
+    if (!isCustomZone()) return;
+    // Follow the new standard meridian unless the visitor has typed a longitude of their own.
+    if (fLon.value === '' || fLon.value === autoLon) setAutoLon(meridianOf(customOffset()));
+  });
+  syncZone();
+
+  // "I don't know my birth time": all three time selects off and cleared
+  function syncUnknown() {
+    var unk = fUnknown.checked;
+    [fHour, fMinute, fAmpm].forEach(function (el) { el.disabled = unk; });
+    if (unk) { fHour.value = ''; fMinute.value = ''; fAmpm.value = 'AM'; }
+    markEmpty();
+  }
+  fUnknown.addEventListener('change', syncUnknown);
+
+  // grey out a select while it still shows its placeholder (Month / Day / —)
+  function markEmpty() {
+    [fMonth, fDay, fHour, fMinute].forEach(function (el) {
+      el.classList.toggle('is-empty', el.value === '');
+    });
+  }
+  [fMonth, fDay, fHour, fMinute].forEach(function (el) { el.addEventListener('change', markEmpty); });
+  markEmpty();
+
+  function shareUrl() {
+    if (location.protocol === 'http:' || location.protocol === 'https:') return location.origin + location.pathname;
+    return 'https://leesaheart.gumroad.com';
+  }
+
+  var last = null, lastZi = null;
+
+  function run() {
+    errEl.textContent = '';
+
+    // ---- birth date: Month · Day · Year (all-English pickers, no OS locale)
+    var mv = fMonth.value, dv = fDay.value, yv = String(fYear.value).trim();
+    if (mv === '' || dv === '' || yv === '') {
+      errEl.textContent = (mv === '' && dv === '' && yv === '')
+        ? 'Please enter your birth date — choose the Month and Day, and type the Year (1900–2030).'
+        : 'Please enter your birth date — Month, Day and Year are all needed.';
+      (mv === '' ? fMonth : dv === '' ? fDay : fYear).focus();
+      return;
+    }
+    var m = parseInt(mv, 10), d = parseInt(dv, 10);
+    if (!/^[0-9]{1,4}$/.test(yv)) { errEl.textContent = 'Please type your birth year in digits, four digits like 1995.'; fYear.focus(); return; }
+    var y = parseInt(yv, 10);
+    if (!(y >= 1900 && y <= 2030)) { errEl.textContent = 'This calculator covers birth years 1900–2030.'; fYear.focus(); return; }
+    var dim = new Date(Date.UTC(y, m, 0)).getUTCDate();          // days in month m of year y (leap years included)
+    if (d > dim) {
+      var mname = MONTH_FULL[m - 1];
+      errEl.textContent = (m === 2 && d === 29)
+        ? 'February 29, ' + y + ' does not exist — ' + y + ' is not a leap year (February has 28 days that year). Please check the date.'
+        : mname + ' ' + d + ' does not exist — ' + mname + ' has only ' + dim + ' days in ' + y + '. Please check the Day.';
+      fDay.focus();
+      return;
+    }
+
+    // ---- birth time: Hour · Min · AM/PM -> 24-hour clock
+    var hour = null, minute = null, known = false;
+    if (!fUnknown.checked) {
+      var hv = fHour.value, niv = fMinute.value;
+      if (hv !== '' || niv !== '') {
+        if (hv === '' || niv === '') {
+          errEl.textContent = hv === ''
+            ? 'Please choose the hour (1–12) as well — or leave the birth time blank to read your Day Master without the hour pillar.'
+            : 'Please choose the minutes (00–59) as well — or leave the birth time blank to read your Day Master without the hour pillar.';
+          (hv === '' ? fHour : fMinute).focus();
+          return;
+        }
+        hour = to24(parseInt(hv, 10), fAmpm.value);
+        minute = parseInt(niv, 10);
+        known = true;
+      }
+    }
+
+    // ---- birthplace / zone (preset city or custom UTC offset)
+    var zi = zoneInfo();
+    var off = zi.off;
+    var lon = parseFloat(fLon.value);
+    if (isNaN(lon)) lon = zi.meridian;
+    if (!(lon >= -180 && lon <= 180)) {
+      errEl.textContent = 'Longitude must be between -180 and 180 degrees (negative = west, positive = east).';
+      fLon.focus();
+      return;
+    }
+
+    var r;
+    try {
+      r = K.compute({ y: y, m: m, d: d, hour: known ? hour : null, minute: known ? minute : null, utcOffsetMin: off, dst: fDst.checked, lon: lon, useTST: fTst.checked });
+    } catch (e) { errEl.textContent = e.message; return; }
+    last = r; lastZi = zi;
+    render(r, zi);
+    result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+
+  $('again-btn').addEventListener('click', function () {
+    $('calc').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    fMonth.focus();
+  });
+
+  /* ---------------- render ---------------- */
+  function pillarCell(label, p, isDay, missing) {
+    if (missing) {
+      return '<div class="pillar"><div class="pl">' + label + '</div><div class="none">—</div><div class="el el-small">unknown</div></div>';
+    }
+    var s = p.stem, b = p.branch;
+    return '<div class="pillar' + (isDay ? ' day' : '') + '">'
+      + '<div class="pl">' + label + '</div>'
+      + '<span class="han">' + K.STEMS[s] + '</span>'
+      + '<span class="han br">' + K.BRANCHES[b] + '</span>'
+      + '<div class="py">' + K.STEM_PY[s] + ' ' + K.BRANCH_PY[b] + '</div>'
+      + '<div><span class="el el-' + K.STEM_EL[s] + '">' + K.STEM_EL[s] + '</span></div>'
+      + '<span class="an">' + K.BRANCH_ANIMAL[b] + ' · ' + K.BRANCH_EL[b] + '</span>'
+      + '</div>';
+  }
+
+  function render(r, zi) {
+    var dm = r.dm, info = K.DM_INFO[dm], th = r.theme;
+    lastZi = zi;
+    var zoneLabel = zi.label;
+
+    // when line
+    var whenText = r.known
+      ? (MONTH_SHORT[r.input.m - 1] + ' ' + r.input.d + ', ' + r.input.y + ' · ' + p2(r.input.hour) + ':' + p2(r.input.minute))
+      : (MONTH_SHORT[r.input.m - 1] + ' ' + r.input.d + ', ' + r.input.y + ' · time unknown');
+    $('r-when').textContent = whenText;
+
+    // birth data summary line (date · 12-hour clock · place · UTC offset)
+    $('r-bdata-v').textContent = ' · ' + birthLine(r, zi);
+
+    // four pillars
+    $('pillars').innerHTML =
+      pillarCell('Year · 年', r.pillars.year, false, false) +
+      pillarCell('Month · 月', r.pillars.month, false, false) +
+      pillarCell('Day · 日', r.pillars.day, true, false) +
+      pillarCell('Hour · 時', r.pillars.hour, false, !r.known);
+
+    // trace line
+    var trace = [];
+    trace.push('Solar year ' + r.solar.year + ' · ' + r.solar.termName + ' month (from ' + fmtLongKst(r.solar.termMs) + ').');
+    if (r.known) {
+      if (r.tst.applied) {
+        trace.push('True solar time: ' + p2(r.local.h) + ':' + p2(r.local.min) + ' on ' + r.local.iso
+          + ' (longitude ' + (r.tst.zoneLonMin >= 0 ? '+' : '') + r.tst.zoneLonMin.toFixed(1) + ' min vs the zone’s standard meridian · equation of time '
+          + (r.tst.eotMin >= 0 ? '+' : '') + r.tst.eotMin.toFixed(1) + ' min' + (r.input.dst ? ' · DST −60 min' : '') + ').');
+      } else {
+        trace.push('Wall-clock time used as entered: ' + p2(r.local.h) + ':' + p2(r.local.min) + ' on ' + r.local.iso + '.');
+      }
+      trace.push('Input zone: ' + zoneLabel + (r.input.dst ? ' · DST +1 h' : '') + '.');
+    } else {
+      trace.push('Birth time unknown — the hour pillar is omitted; the day pillar uses the date as entered.');
+    }
+    if (r.lateRat) trace.push('23:xx = 夜子時 (late Rat hour): the day pillar stays on today and the hour stem is taken from the next day’s stem.');
+    if (!r.known && r.termOnBirthDay) trace.push('⚠ A solar-term boundary falls on this calendar date — with no birth time, your year or month pillar could sit on either side of it.');
+    if (r.dayShift !== 0) trace.push('True solar time moves this birth to the ' + (r.dayShift > 0 ? 'next' : 'previous') + ' calendar day — the day pillar follows true solar time.');
+    if (r.nearestTermMin < 10) trace.push('⚠ This birth is within ' + r.nearestTermMin.toFixed(1) + ' minutes of a solar-term boundary — a small error in time or place can change the month or year pillar.');
+    $('r-trace').innerHTML = trace.map(esc).join('<br>');
+
+    // day master hero
+    $('dm-han').textContent = info.hanja;
+    $('dm-name').innerHTML = info.hanja + ' — ' + info.yy + ' ' + info.element + ' · <em>' + esc(info.image) + '</em>';
+    $('dm-sub').innerHTML = '<span class="tag">Day Master</span>' + K.STEM_PY[dm] + ' · ' + info.yy + ' ' + info.element;
+    $('dm-note').textContent = info.note + ' Your Day Master is the heavenly stem of your birth day — the “you” character in your chart.';
+
+    // 2027 theme
+    $('th-word').textContent = th.word;
+    $('th-pairs').innerHTML =
+      '<div class="pair"><b>丁</b><span>' + th.tgStem.hanja + '</span><i>' + th.tgStem.en + '</i></div>'
+      + '<div class="pair"><b>未 · 己</b><span>' + th.tgBranch.hanja + '</span><i>' + th.tgBranch.en + '</i></div>'
+      + '<div class="pair" style="opacity:.8"><b>未 hidden</b><span>' + th.hiddenWei.map(function (h) { return h.stem + ' ' + h.tg.hanja; }).join(' · ') + '</span></div>';
+    $('th-line').textContent = th.line;
+    $('th-watch').textContent = th.watch;
+
+    // elements
+    var max = 0;
+    K.ELEMENTS.forEach(function (e) { if (r.elements[e] > max) max = r.elements[e]; });
+    if (max < 1) max = 1;
+    var colors = { Wood: '#8BC49A', Fire: '#E58B74', Earth: '#D8B26A', Metal: '#CBD3DE', Water: '#7FB0DA' };
+    $('el-bars').innerHTML = K.ELEMENTS.map(function (e) {
+      var n = r.elements[e], w = Math.round(n / max * 100);
+      return '<div class="bar"><span class="nm" style="color:' + colors[e] + '">' + e + '</span>'
+        + '<span class="track"><span class="fill" style="width:' + w + '%;background:' + colors[e] + ';opacity:.85"></span></span>'
+        + '<span class="ct">' + n + '</span></div>';
+    }).join('');
+    var missing = K.ELEMENTS.filter(function (e) { return r.elements[e] === 0; });
+    $('el-cap').textContent = 'Counts the ' + r.charCount + ' characters of your four pillars (each stem and branch by its own element).'
+      + (missing.length ? ' Missing: ' + missing.join(', ') + ' — a gap is a clue, not a prescription.' : ' All five elements are present.')
+      + ' A simple gauge, not a strength analysis of the whole chart.';
+
+    // key dates
+    var ip = r.ipchun2027;
+    $('key-dates').innerHTML =
+      '<div class="key"><span class="d">' + fmtLongKst(ip) + '</span><span class="t"><b>Ipchun 立春 — the year turns.</b> Before this minute the year pillar is still 丙午 (Fire Horse); from it, 丁未 (Fire Goat).</span></div>'
+      + '<div class="key"><span class="d">Feb 6 · Feb 7, 2027</span><span class="t"><b>Lunar New Year.</b> New moon Feb 6 (China: Spring Festival) · Seollal Feb 7 (Korea) — the same new moon, counted on two clocks.</span></div>'
+      + '<div class="key"><span class="d">Feb 6, 2027 · 15:56 UTC</span><span class="t"><b>New moon + annular solar eclipse.</b> The sky that gives 2027 its two New Year dates.</span></div>';
+
+    // months — Im-In (Feb 4 – Mar 6, 2027) is free; the other 11 stay blurred behind a lock
+    var LOCK_SVG = '<svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3H9zm3 4a2 2 0 0 1 1 3.73V19h-2v-1.27A2 2 0 0 1 12 14z"/></svg>';
+    $('months').innerHTML = r.months.map(function (mo) {
+      var rom = K.STEM_PY[mo.stem] + '-' + K.BRANCH_PY[mo.branch];
+      var dt = '<div class="dt">' + fmtShort(mo.startMs) + ' – ' + fmtShort(mo.endMs) + '</div>';
+      if (mo.k === 0) {
+        return '<div class="mo free"><span class="flag free">FREE</span>'
+          + '<div class="p">' + mo.hanja + '</div>'
+          + '<div class="py">' + rom + '</div>'
+          + '<div class="g">' + mo.tgStem.hanja + ' · ' + mo.tgBranch.hanja + '</div>'
+          + '<div class="a">' + mo.animal + '</div>'
+          + dt + '</div>';
+      }
+      return '<div class="mo locked' + (mo.hot ? ' hot' : '') + '">' + LOCK_SVG
+        + '<div class="p">' + mo.hanja + '</div>'
+        + '<div class="py">' + rom + '</div>'
+        + '<div class="rd"><div class="g">' + mo.tgStem.hanja + ' · ' + mo.tgBranch.hanja + '</div>'
+        + '<div class="a">' + mo.animal + (mo.hot ? ' · YEAR' : '') + '</div></div>'
+        + dt + '</div>';
+    }).join('');
+
+    // share text
+    $('share-text').textContent = buildShare(r);
+  }
+
+  // "May 17, 1996 · 5:30 PM · Berlin, Germany (UTC+01:00)" — shared by the result card and the share text
+  function birthLine(r, zi) {
+    var dateLong = MONTH_FULL[r.input.m - 1] + ' ' + r.input.d + ', ' + r.input.y;
+    var timeLong = r.known ? fmt12(r.input.hour, r.input.minute) : 'time unknown';
+    return dateLong + ' · ' + timeLong + ' · ' + zi.label + (r.input.dst ? ' · DST +1 h' : '');
+  }
+
+  function buildShare(r) {
+    var info = K.DM_INFO[r.dm], th = r.theme;
+    return 'K-Saju 2027 Fire Goat (丁未) · My Day Master is ' + info.hanja + ' ' + info.yy + ' ' + info.element + ' (' + info.image + ') → ' + th.word + '\n'
+      + 'Born: ' + birthLine(r, lastZi) + '\n'
+      + '丁 ' + th.tgStem.hanja + ' ' + th.tgStem.en + ' · 未 ' + th.tgBranch.hanja + ' ' + th.tgBranch.en + '\n'
+      + (r.known ? 'Four pillars: ' + K.STEMS[r.pillars.year.stem] + K.BRANCHES[r.pillars.year.branch] + ' · ' + K.STEMS[r.pillars.month.stem] + K.BRANCHES[r.pillars.month.branch] + ' · ' + K.STEMS[r.pillars.day.stem] + K.BRANCHES[r.pillars.day.branch] + ' · ' + K.STEMS[r.pillars.hour.stem] + K.BRANCHES[r.pillars.hour.branch] + '\n' : '')
+      + 'Find your Day Master in 1 second (free, no sign-up): ' + shareUrl() + '\n'
+      + 'Cultural reference only.';
+  }
+
+  var copyBtn = $('copy-btn');
+  copyBtn.addEventListener('click', function () {
+    if (!last) return;
+    var text = buildShare(last);
+    function done() {
+      copyBtn.classList.add('done'); copyBtn.textContent = 'Copied ✓ Paste it on Threads or Reddit';
+      setTimeout(function () { copyBtn.classList.remove('done'); copyBtn.textContent = 'Copy summary for Threads / Reddit →'; }, 2600);
+    }
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { errEl.textContent = 'Copy failed — select the text above and copy it manually.'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
